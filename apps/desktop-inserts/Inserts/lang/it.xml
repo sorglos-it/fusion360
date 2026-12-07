@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- See en.xml for the reference set of keys. -->
+<strings language="it">
+  <string key="cmd.name">Inserti filettati</string>
+  <string key="cmd.tooltip">Inserti filettati
+Fori per inserti filettati a caldo (Ruthex, JLC3DP o misure proprie) in ogni punto cliccato.</string>
+  <string key="in.maker">Produttore</string>
+  <string key="maker.ruthex">Ruthex</string>
+  <string key="maker.jlc3dp">JLC3DP</string>
+  <string key="maker.custom">Personalizzato</string>
+  <string key="in.size">Misura</string>
+  <string key="size.new">(nuovo)</string>
+  <string key="in.diameter">Diametro del foro</string>
+  <string key="in.depth">Profondità del foro</string>
+  <string key="in.cb_diameter">Diametro svasatura (0 = nessuna)</string>
+  <string key="in.cb_depth">Profondità svasatura</string>
+  <string key="in.name">Nome del modello</string>
+  <string key="in.save">Salva come modello</string>
+  <string key="in.info">Foro</string>
+  <string key="in.points">Punti</string>
+  <string key="in.points.prompt">Punti di schizzo, cerchi, punti di costruzione, spigoli o un punto su una faccia piana</string>
+  <string key="in.face">Faccia</string>
+  <string key="in.face.prompt">Faccia piana per punti di costruzione e spigoli</string>
+  <string key="in.flip">Inverti direzione</string>
+  <string key="info.hole">Foro Ø {0} mm, profondità {1} mm</string>
+  <string key="info.counterbore">Svasatura Ø {0} mm, profonda {1} mm</string>
+  <string key="info.wall">Parete attorno al foro almeno {0} mm</string>
+  <string key="info.jlc">JLC3DP inserisce questi inserti da sé se si ordina il servizio inserti.</string>
+  <string key="info.invalid">Diametro e profondità devono essere maggiori di 0; una svasatura deve essere più larga del foro e meno profonda.</string>
+  <string key="err.bad_hole">Diametro e profondità devono essere maggiori di 0; una svasatura deve essere più larga del foro e meno profonda.</string>
+  <string key="err.no_points">Seleziona almeno un punto.</string>
+  <string key="err.need_face">Un punto di costruzione o uno spigolo richiede una faccia piana in cui forare.</string>
+  <string key="err.template_name">Inserisci un nome per il modello.</string>
+  <string key="msg.panel_missing">Nessun pannello adatto trovato.</string>
+  <string key="msg.exec_failed">Impossibile creare i fori:
+{0}</string>
+  <string key="msg.dialog_failed">Impossibile creare la finestra:
+{0}</string>
+  <string key="msg.run_failed">Avvio non riuscito:
+{0}</string>
+  <string key="msg.stop_failed">Arresto non riuscito:
+{0}</string>
+</strings>

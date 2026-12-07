@@ -1,0 +1,17 @@
+{
+    "autodeskProduct": "Fusion360",
+    "type": "addin",
+    "id": "35a60c84-262a-44be-873f-357306d84df9",
+    "author": "Sorglos Thomas Weirich",
+    "description": {
+        "": "Holes for heat-set threaded inserts (Ruthex, JLC3DP or custom) at every clicked point.",
+        "de-DE": "Aufnahmebohrungen fuer Gewindeeinsaetze (Ruthex, JLC3DP oder eigene Masse) an jedem angeklickten Punkt.",
+        "es-ES": "Agujeros para insertos roscados termicos (Ruthex, JLC3DP o propios) en cada punto pulsado.",
+        "fr-FR": "Trous pour inserts filetes a chaud (Ruthex, JLC3DP ou propres) a chaque point clique.",
+        "it-IT": "Fori per inserti filettati a caldo (Ruthex, JLC3DP o propri) in ogni punto cliccato."
+    },
+    "version": "1.0.0.1",
+    "runOnStartup": true,
+    "supportedOS": "windows|mac",
+    "editEnabled": true
+}

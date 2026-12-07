@@ -1,0 +1,26 @@
+# Utilizzo
+
+## Creare i fori
+
+1. Premere **Inserti filettati** nella scheda SOLID.
+2. Scegliere il **Produttore**: Ruthex, JLC3DP o Personalizzato.
+3. Scegliere la **Misura**. Il riquadro *Foro* mostra diametro, profondità, svasatura e spessore minimo della parete dalla tabella.
+4. Cliccare i punti in **Punti**. Se ne possono scegliere più d'uno. Sono accettati:
+   - punti di schizzo e cerchi di schizzo (si usa il centro),
+   - un punto su una faccia piana (il foro va esattamente dove si è cliccato),
+   - punti di costruzione e spigoli del corpo – questi richiedono anche una **Faccia** in cui forare.
+5. L'anteprima mostra i fori. **Inverti direzione** li ribalta se puntano fuori dal pezzo.
+6. Premere **OK**. Ogni punto diventa una funzione di foro a sé nella linea temporale.
+
+I punti selezionati prima di premere il pulsante vengono ripresi.
+
+## Misure personalizzate e modelli
+
+1. Scegliere il produttore **Personalizzato**. Compaiono i campi per diametro, profondità e svasatura.
+2. Diametro della svasatura 0 significa nessuna svasatura.
+3. Inserire un **Nome del modello** e premere **Salva come modello**. Il modello compare ora sotto *Misura*.
+4. Scegliendo un modello si riempiono i campi; per aggiornarlo, modificare i valori e salvare con lo stesso nome.
+
+## Cosa viene ricordato
+
+Produttore, misura, i valori personalizzati e *Inverti direzione* dell'ultimo OK vengono conservati, anche dopo il riavvio di Fusion.

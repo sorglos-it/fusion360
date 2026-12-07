@@ -9,6 +9,7 @@ none of them needs anything installed besides Fusion 360.
 | Folder | Purpose | Language | Start | Build | Details | Full documentation |
 | --- | --- | --- | --- | --- | --- | --- |
 | `apps/desktop-dovetail` | Sketch lines become dovetail, triangle or box joints | Python | copy `Dovetail` into the add-in folder | – | [Dovetail](docs/dovetail/README.md) | [5 languages](docs/dovetail/index.md) |
+| `apps/desktop-inserts` | Holes for heat-set threaded inserts (Ruthex, JLC3DP, custom) at clicked points | Python | copy `Inserts` into the add-in folder | – | [Inserts](docs/inserts/README.md) | [5 languages](docs/inserts/index.md) |
 | `apps/desktop-sketch-grid` | Grid of shapes around a sketch point | Python | copy `SketchGrid` into the add-in folder | – | [SketchGrid](docs/sketch-grid/README.md) | [5 languages](docs/sketch-grid/index.md) |
 | `apps/desktop-system3e` | Places SYSTEM 3E wall elements (74 types) on a clicked point | Python | copy `System3E` into the add-in folder | – | [System3E](docs/system3e/README.md) | [5 languages](docs/system3e/index.md) |
 | `apps/desktop-template` | Starting point for a new add-in | Python | `python tools/template/new_addin.py MyAddIn` | – | [AddInTemplate](docs/template/README.md) | [5 languages](docs/template/index.md) |

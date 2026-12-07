@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- See en.xml for the reference set of keys. -->
+<strings language="fr">
+  <string key="cmd.name">Inserts filetés</string>
+  <string key="cmd.tooltip">Inserts filetés
+Trous pour inserts filetés à chaud (Ruthex, JLC3DP ou cotes propres) à chaque point cliqué.</string>
+  <string key="in.maker">Fabricant</string>
+  <string key="maker.ruthex">Ruthex</string>
+  <string key="maker.jlc3dp">JLC3DP</string>
+  <string key="maker.custom">Personnalisé</string>
+  <string key="in.size">Taille</string>
+  <string key="size.new">(nouveau)</string>
+  <string key="in.diameter">Diamètre du trou</string>
+  <string key="in.depth">Profondeur du trou</string>
+  <string key="in.cb_diameter">Diamètre du lamage (0 = aucun)</string>
+  <string key="in.cb_depth">Profondeur du lamage</string>
+  <string key="in.name">Nom du modèle</string>
+  <string key="in.save">Enregistrer comme modèle</string>
+  <string key="in.info">Trou</string>
+  <string key="in.points">Points</string>
+  <string key="in.points.prompt">Points d'esquisse, cercles, points de construction, sommets ou un endroit sur une face plane</string>
+  <string key="in.face">Face</string>
+  <string key="in.face.prompt">Face plane pour points de construction et sommets</string>
+  <string key="in.flip">Inverser la direction</string>
+  <string key="info.hole">Trou Ø {0} mm, profondeur {1} mm</string>
+  <string key="info.counterbore">Lamage Ø {0} mm, profond de {1} mm</string>
+  <string key="info.wall">Paroi autour du trou au moins {0} mm</string>
+  <string key="info.jlc">JLC3DP pose ces inserts lui-même si le service d'inserts est commandé.</string>
+  <string key="info.invalid">Diamètre et profondeur doivent être supérieurs à 0 ; un lamage doit être plus large que le trou et moins profond.</string>
+  <string key="err.bad_hole">Diamètre et profondeur doivent être supérieurs à 0 ; un lamage doit être plus large que le trou et moins profond.</string>
+  <string key="err.no_points">Sélectionnez au moins un point.</string>
+  <string key="err.need_face">Un point de construction ou un sommet a besoin d'une face plane où percer.</string>
+  <string key="err.template_name">Saisissez un nom pour le modèle.</string>
+  <string key="msg.panel_missing">Aucun panneau adapté trouvé.</string>
+  <string key="msg.exec_failed">Impossible de créer les trous :
+{0}</string>
+  <string key="msg.dialog_failed">Impossible de créer la boîte de dialogue :
+{0}</string>
+  <string key="msg.run_failed">Échec du démarrage :
+{0}</string>
+  <string key="msg.stop_failed">Échec de l'arrêt :
+{0}</string>
+</strings>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- See en.xml for the reference set of keys. -->
+<strings language="es">
+  <string key="cmd.name">Insertos roscados</string>
+  <string key="cmd.tooltip">Insertos roscados
+Agujeros para insertos roscados térmicos (Ruthex, JLC3DP o medidas propias) en cada punto pulsado.</string>
+  <string key="in.maker">Fabricante</string>
+  <string key="maker.ruthex">Ruthex</string>
+  <string key="maker.jlc3dp">JLC3DP</string>
+  <string key="maker.custom">Personalizado</string>
+  <string key="in.size">Tamaño</string>
+  <string key="size.new">(nuevo)</string>
+  <string key="in.diameter">Diámetro del agujero</string>
+  <string key="in.depth">Profundidad del agujero</string>
+  <string key="in.cb_diameter">Diámetro del avellanado (0 = ninguno)</string>
+  <string key="in.cb_depth">Profundidad del avellanado</string>
+  <string key="in.name">Nombre de la plantilla</string>
+  <string key="in.save">Guardar como plantilla</string>
+  <string key="in.info">Agujero</string>
+  <string key="in.points">Puntos</string>
+  <string key="in.points.prompt">Puntos de boceto, círculos, puntos de construcción, esquinas o un sitio en una cara plana</string>
+  <string key="in.face">Cara</string>
+  <string key="in.face.prompt">Cara plana para puntos de construcción y esquinas</string>
+  <string key="in.flip">Invertir dirección</string>
+  <string key="info.hole">Agujero Ø {0} mm, profundidad {1} mm</string>
+  <string key="info.counterbore">Avellanado Ø {0} mm, {1} mm de profundidad</string>
+  <string key="info.wall">Pared alrededor del agujero al menos {0} mm</string>
+  <string key="info.jlc">JLC3DP coloca estos insertos si se pide el servicio de insertos.</string>
+  <string key="info.invalid">Diámetro y profundidad deben ser mayores que 0; un avellanado debe ser más ancho que el agujero y menos profundo.</string>
+  <string key="err.bad_hole">Diámetro y profundidad deben ser mayores que 0; un avellanado debe ser más ancho que el agujero y menos profundo.</string>
+  <string key="err.no_points">Selecciona al menos un punto.</string>
+  <string key="err.need_face">Un punto de construcción o una esquina necesita una cara plana donde taladrar.</string>
+  <string key="err.template_name">Introduce un nombre para la plantilla.</string>
+  <string key="msg.panel_missing">No se encontró un panel adecuado.</string>
+  <string key="msg.exec_failed">No se pudieron crear los agujeros:
+{0}</string>
+  <string key="msg.dialog_failed">No se pudo crear el diálogo:
+{0}</string>
+  <string key="msg.run_failed">Error al iniciar:
+{0}</string>
+  <string key="msg.stop_failed">Error al detener:
+{0}</string>
+</strings>

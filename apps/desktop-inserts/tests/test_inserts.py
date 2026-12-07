@@ -1,0 +1,126 @@
+# -*- coding: utf-8 -*-
+"""Check the Inserts add-in without Fusion.
+
+    python apps/desktop-inserts/tests/test_inserts.py
+
+First the generic template check (manifest, import, all five language files,
+icons), then the hole tables, the template file and the point selection rules.
+"""
+import os
+import sys
+import types
+import runpy
+import shutil
+import tempfile
+import subprocess
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+ADDIN = os.path.join(os.path.dirname(HERE), 'Inserts')
+GENERIC = os.path.join(REPO, 'apps', 'desktop-template', 'tests', 'test_addin.py')
+
+failures = []
+
+
+def check(condition, message):
+    print('  %s %s' % ('ok   ' if condition else 'FAIL ', message))
+    if not condition:
+        failures.append(message)
+
+
+print('== generic add-in check')
+generic = subprocess.call([sys.executable, GENERIC, '--path', ADDIN])
+check(generic == 0, 'template check passes')
+
+print('== hole tables')
+sys.path.insert(0, ADDIN)
+import inserts_data as data  # noqa: E402
+
+for maker in ('ruthex', 'jlc3dp'):
+    rows = data.sizes(maker)
+    check(rows, '%s has sizes' % maker)
+    bad = [s for s in rows if not data.valid_hole(data.hole(maker, s))]
+    check(not bad, '%s: every row is a valid hole %s' % (maker, bad or ''))
+    check(all(data.hole(maker, s)['diameter'] < 15 and data.hole(maker, s)['depth'] < 20
+              for s in rows), '%s: no value off by a factor of ten' % maker)
+check(data.hole('ruthex', 'M3 (RX-M3x5.7)')['diameter'] == 4.0, 'Ruthex M3 hole is 4.0 mm (d3)')
+check(abs(data.hole('ruthex', 'M3 (RX-M3x5.7)')['depth'] - 6.7) < 1e-9, 'Ruthex M3 depth is L + 1 = 6.7 mm')
+check(data.hole('jlc3dp', 'M3 TTH-M3*6.25-HD4.7')['cb_diameter'] == 4.7, 'JLC TTH has its 4.7 mm boss')
+check(not any(s.startswith('M2') for s in data.sizes('jlc3dp')), 'JLC3DP offers no M2')
+check(data.sizes('custom') == [] and data.hole('custom', 'x') is None, 'custom has no table')
+check(not data.valid_hole(dict(diameter=4, depth=6, cb_diameter=3, cb_depth=1)), 'counterbore narrower than hole is refused')
+check(not data.valid_hole(dict(diameter=4, depth=6, cb_diameter=5, cb_depth=None)), 'half a counterbore is refused')
+check(not data.valid_hole(dict(diameter=0, depth=6)), 'zero diameter is refused')
+
+print('== templates and last choice')
+folder = tempfile.mkdtemp()
+try:
+    check(data.load_templates(folder) == {}, 'no file means no templates')
+    data.save_template('  Mine  ', dict(diameter=4.2, depth=7, cb_diameter=None, cb_depth=None), folder)
+    data.save_template('Boss', dict(diameter=4.0, depth=7, cb_diameter=5.0, cb_depth=1.0), folder)
+    loaded = data.load_templates(folder)
+    check(sorted(loaded) == ['Boss', 'Mine'], 'templates round-trip, name trimmed')
+    check(loaded['Boss']['cb_diameter'] == 5.0, 'counterbore survives the round-trip')
+    for name, entry in (('', dict(diameter=4, depth=6)), ('x', dict(diameter=-1, depth=6))):
+        try:
+            data.save_template(name, entry, folder)
+            check(False, 'bad template %r refused' % name)
+        except ValueError:
+            check(True, 'bad template %r refused' % name)
+    with open(os.path.join(folder, 'templates.json'), 'w') as handle:
+        handle.write('{"ok": {"diameter": 3, "depth": 5}, "broken": {"diameter": "x"}, "list": []}')
+    check(list(data.load_templates(folder)) == ['ok'], 'hand-edited bad rows are dropped')
+    with open(os.path.join(folder, 'templates.json'), 'w') as handle:
+        handle.write('not json')
+    check(data.load_templates(folder) == {}, 'a broken file does not crash')
+    data.save_last(dict(maker='jlc3dp', size='M4 M4*5*8'), folder)
+    check(data.load_last(folder)['size'] == 'M4 M4*5*8', 'last choice round-trips')
+finally:
+    shutil.rmtree(folder)
+
+print('== point selection')
+runpy.run_path(GENERIC, run_name='stubs')['install_adsk_stubs']()
+import Inserts as addin  # noqa: E402
+
+
+class Kind(object):
+    def __init__(self, name):
+        self.name = name
+
+    def classType(self):
+        return self.name
+
+
+for name in ('SketchPoint', 'SketchCircle', 'ConstructionPoint', 'BRepVertex', 'BRepFace'):
+    setattr(sys.modules['adsk.fusion'], name, Kind(name))
+
+
+def entity(kind):
+    return types.SimpleNamespace(objectType=kind)
+
+
+hole = data.hole('ruthex', 'M3 (RX-M3x5.7)')
+
+
+def error_of(**values):
+    base = dict(hole=hole, targets=[(entity('SketchPoint'), None)], face=None)
+    base.update(values)
+    try:
+        addin.validate(base)
+        return None
+    except Exception as err:
+        return getattr(err, 'key', repr(err))
+
+
+check(error_of() is None, 'a sketch point alone is enough')
+check(error_of(targets=[(entity('BRepFace'), (0, 0, 0))]) is None, 'a click on a face is enough')
+check(error_of(targets=[]) == 'err.no_points', 'no point is refused')
+check(error_of(targets=[(entity('ConstructionPoint'), None)]) == 'err.need_face',
+      'a construction point without face is refused')
+check(error_of(targets=[(entity('BRepVertex'), None)], face=entity('BRepFace')) is None,
+      'a corner with a face is accepted')
+check(error_of(hole=None) == 'err.bad_hole', 'a missing hole is refused')
+
+print()
+print('FAILED: %d' % len(failures) if failures else 'all checks passed')
+sys.exit(1 if failures else 0)

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- See en.xml for the reference set of keys. -->
+<strings language="de">
+  <string key="cmd.name">Gewindeeinsätze</string>
+  <string key="cmd.tooltip">Gewindeeinsätze
+Aufnahmebohrungen für Gewindeeinsätze (Ruthex, JLC3DP oder eigene Maße) an jedem angeklickten Punkt.</string>
+  <string key="in.maker">Hersteller</string>
+  <string key="maker.ruthex">Ruthex</string>
+  <string key="maker.jlc3dp">JLC3DP</string>
+  <string key="maker.custom">Benutzerdefiniert</string>
+  <string key="in.size">Größe</string>
+  <string key="size.new">(neu)</string>
+  <string key="in.diameter">Lochdurchmesser</string>
+  <string key="in.depth">Lochtiefe</string>
+  <string key="in.cb_diameter">Senkung Durchmesser (0 = keine)</string>
+  <string key="in.cb_depth">Senkung Tiefe</string>
+  <string key="in.name">Name der Vorlage</string>
+  <string key="in.save">Als Vorlage speichern</string>
+  <string key="in.info">Bohrung</string>
+  <string key="in.points">Punkte</string>
+  <string key="in.points.prompt">Skizzenpunkte, Kreise, Konstruktionspunkte, Ecken oder eine Stelle auf einer ebenen Fläche</string>
+  <string key="in.face">Fläche</string>
+  <string key="in.face.prompt">Ebene Fläche für Konstruktionspunkte und Ecken</string>
+  <string key="in.flip">Richtung umkehren</string>
+  <string key="info.hole">Loch Ø {0} mm, Tiefe {1} mm</string>
+  <string key="info.counterbore">Senkung Ø {0} mm, {1} mm tief</string>
+  <string key="info.wall">Wand um das Loch mindestens {0} mm</string>
+  <string key="info.jlc">JLC3DP setzt diese Einsätze selbst ein, wenn der Insert-Service bestellt wird.</string>
+  <string key="info.invalid">Durchmesser und Tiefe müssen größer als 0 sein; eine Senkung muss breiter als das Loch und flacher als es sein.</string>
+  <string key="err.bad_hole">Durchmesser und Tiefe müssen größer als 0 sein; eine Senkung muss breiter als das Loch und flacher als es sein.</string>
+  <string key="err.no_points">Bitte mindestens einen Punkt wählen.</string>
+  <string key="err.need_face">Ein Konstruktionspunkt oder eine Ecke braucht eine ebene Fläche, in die gebohrt wird.</string>
+  <string key="err.template_name">Bitte einen Namen für die Vorlage eingeben.</string>
+  <string key="msg.panel_missing">Kein passendes Toolbar-Panel gefunden.</string>
+  <string key="msg.exec_failed">Fehler beim Erzeugen der Bohrungen:
+{0}</string>
+  <string key="msg.dialog_failed">Fehler beim Aufbau des Dialogs:
+{0}</string>
+  <string key="msg.run_failed">Start fehlgeschlagen:
+{0}</string>
+  <string key="msg.stop_failed">Stopp fehlgeschlagen:
+{0}</string>
+</strings>
