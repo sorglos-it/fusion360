@@ -2,8 +2,7 @@
 
 | Message ou symptôme | Cause | Que faire |
 | --- | --- | --- |
-| OK reste grisé | aucun point, trou impossible ou un coin sans face | vérifiez la sélection et les valeurs personnalisées |
-| Un point de construction ou un coin nécessite une face plane | le point seul ne dit pas dans quelle face percer | sélectionnez une **Face** |
+| OK reste grisé | aucun point ou trou impossible | vérifiez la sélection et les valeurs personnalisées |
 | Saisissez un nom pour le modèle | *Enregistrer comme modèle* avec un nom vide | saisissez d'abord un nom |
 | Les trous sortent de la pièce | la normale de l'esquisse pointe dans l'autre sens | cochez **Inverser la direction** |
 | Aucun trou dans un corps d'un autre composant | les trous vont dans le composant actif | activez d'abord ce composant |

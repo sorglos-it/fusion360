@@ -3,8 +3,8 @@
 <strings language="it">
   <string key="cmd.name">Inserti filettati</string>
   <string key="cmd.tooltip">Inserti filettati
-Fori per inserti filettati a caldo (Ruthex, JLC3DP o misure proprie) in ogni punto cliccato.</string>
-  <string key="in.maker">Produttore</string>
+Fori per inserti filettati, dadi e teste di viti in ogni punto cliccato.</string>
+  <string key="in.maker">Produttore / norma</string>
   <string key="maker.ruthex">Ruthex</string>
   <string key="maker.jlc3dp">JLC3DP</string>
   <string key="maker.custom">Personalizzato</string>
@@ -18,9 +18,7 @@ Fori per inserti filettati a caldo (Ruthex, JLC3DP o misure proprie) in ogni pun
   <string key="in.save">Salva come modello</string>
   <string key="in.info">Foro</string>
   <string key="in.points">Punti</string>
-  <string key="in.points.prompt">Punti di schizzo, cerchi, punti di costruzione, spigoli o un punto su una faccia piana</string>
-  <string key="in.face">Faccia</string>
-  <string key="in.face.prompt">Faccia piana per punti di costruzione e spigoli</string>
+  <string key="in.points.prompt">Punti di schizzo, cerchi o un punto su una faccia piana</string>
   <string key="in.flip">Inverti direzione</string>
   <string key="info.hole">Foro Ø {0} mm, profondità {1} mm</string>
   <string key="info.counterbore">Svasatura Ø {0} mm, profonda {1} mm</string>
@@ -29,7 +27,6 @@ Fori per inserti filettati a caldo (Ruthex, JLC3DP o misure proprie) in ogni pun
   <string key="info.invalid">Diametro e profondità devono essere maggiori di 0; una svasatura deve essere più larga del foro e meno profonda.</string>
   <string key="err.bad_hole">Diametro e profondità devono essere maggiori di 0; una svasatura deve essere più larga del foro e meno profonda.</string>
   <string key="err.no_points">Seleziona almeno un punto.</string>
-  <string key="err.need_face">Un punto di costruzione o uno spigolo richiede una faccia piana in cui forare.</string>
   <string key="err.template_name">Inserisci un nome per il modello.</string>
   <string key="msg.panel_missing">Nessun pannello adatto trovato.</string>
   <string key="msg.exec_failed">Impossibile creare i fori:
@@ -40,4 +37,16 @@ Fori per inserti filettati a caldo (Ruthex, JLC3DP o misure proprie) in ogni pun
 {0}</string>
   <string key="msg.stop_failed">Arresto non riuscito:
 {0}</string>
+  <string key="maker.hexnut">Dado esagonale ISO 4032</string>
+  <string key="maker.squarenut">Dado quadro DIN 562</string>
+  <string key="maker.countersunk">Vite a testa svasata ISO 10642</string>
+  <string key="maker.socket">Vite a testa cilindrica ISO 4762</string>
+  <string key="maker.buttonhead">Vite a testa bombata ISO 7380</string>
+  <string key="in.play">Gioco</string>
+  <string key="in.rotation">Rotazione</string>
+  <string key="info.nut">Sede dado {0} mm chiave, profonda {1} mm</string>
+  <string key="info.countersink">Svasatura Ø {0} mm, 90°</string>
+  <string key="info.head">Sede testa Ø {0} mm, profonda {1} mm</string>
+  <string key="info.bore">Foro passante Ø {0} mm</string>
+  <string key="err.bad_play">Il gioco deve essere tra 0 e 2 mm.</string>
 </strings>

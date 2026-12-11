@@ -3,8 +3,8 @@
 <strings language="de">
   <string key="cmd.name">Gewindeeinsätze</string>
   <string key="cmd.tooltip">Gewindeeinsätze
-Aufnahmebohrungen für Gewindeeinsätze (Ruthex, JLC3DP oder eigene Maße) an jedem angeklickten Punkt.</string>
-  <string key="in.maker">Hersteller</string>
+Bohrungen für Gewindeeinsätze, Muttern und Schraubenköpfe an jedem angeklickten Punkt.</string>
+  <string key="in.maker">Hersteller / Norm</string>
   <string key="maker.ruthex">Ruthex</string>
   <string key="maker.jlc3dp">JLC3DP</string>
   <string key="maker.custom">Benutzerdefiniert</string>
@@ -18,9 +18,7 @@ Aufnahmebohrungen für Gewindeeinsätze (Ruthex, JLC3DP oder eigene Maße) an je
   <string key="in.save">Als Vorlage speichern</string>
   <string key="in.info">Bohrung</string>
   <string key="in.points">Punkte</string>
-  <string key="in.points.prompt">Skizzenpunkte, Kreise, Konstruktionspunkte, Ecken oder eine Stelle auf einer ebenen Fläche</string>
-  <string key="in.face">Fläche</string>
-  <string key="in.face.prompt">Ebene Fläche für Konstruktionspunkte und Ecken</string>
+  <string key="in.points.prompt">Skizzenpunkte, Kreise oder eine Stelle auf einer ebenen Fläche</string>
   <string key="in.flip">Richtung umkehren</string>
   <string key="info.hole">Loch Ø {0} mm, Tiefe {1} mm</string>
   <string key="info.counterbore">Senkung Ø {0} mm, {1} mm tief</string>
@@ -29,7 +27,6 @@ Aufnahmebohrungen für Gewindeeinsätze (Ruthex, JLC3DP oder eigene Maße) an je
   <string key="info.invalid">Durchmesser und Tiefe müssen größer als 0 sein; eine Senkung muss breiter als das Loch und flacher als es sein.</string>
   <string key="err.bad_hole">Durchmesser und Tiefe müssen größer als 0 sein; eine Senkung muss breiter als das Loch und flacher als es sein.</string>
   <string key="err.no_points">Bitte mindestens einen Punkt wählen.</string>
-  <string key="err.need_face">Ein Konstruktionspunkt oder eine Ecke braucht eine ebene Fläche, in die gebohrt wird.</string>
   <string key="err.template_name">Bitte einen Namen für die Vorlage eingeben.</string>
   <string key="msg.panel_missing">Kein passendes Toolbar-Panel gefunden.</string>
   <string key="msg.exec_failed">Fehler beim Erzeugen der Bohrungen:
@@ -40,4 +37,16 @@ Aufnahmebohrungen für Gewindeeinsätze (Ruthex, JLC3DP oder eigene Maße) an je
 {0}</string>
   <string key="msg.stop_failed">Stopp fehlgeschlagen:
 {0}</string>
+  <string key="maker.hexnut">Sechskantmutter ISO 4032</string>
+  <string key="maker.squarenut">Vierkantmutter DIN 562</string>
+  <string key="maker.countersunk">Senkkopfschraube ISO 10642</string>
+  <string key="maker.socket">Zylinderkopfschraube ISO 4762</string>
+  <string key="maker.buttonhead">Linsenkopfschraube ISO 7380</string>
+  <string key="in.play">Spiel</string>
+  <string key="in.rotation">Drehung</string>
+  <string key="info.nut">Muttertasche {0} mm Schlüsselweite, {1} mm tief</string>
+  <string key="info.countersink">Senkung Ø {0} mm, 90°</string>
+  <string key="info.head">Kopfsenkung Ø {0} mm, {1} mm tief</string>
+  <string key="info.bore">Durchgangsloch Ø {0} mm</string>
+  <string key="err.bad_play">Das Spiel muss zwischen 0 und 2 mm liegen.</string>
 </strings>

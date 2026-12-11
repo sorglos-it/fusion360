@@ -4,7 +4,7 @@ Insertos roscados crea en Autodesk Fusion 360 los agujeros de alojamiento para i
 
 | Dato | Valor |
 | --- | --- |
-| Versión | 1.0.0.1 |
+| Versión | 1.1.0.0 |
 | Funciona en | Windows y macOS (manifiesto: `windows\|mac`) |
 | Idiomas de la interfaz | alemán, inglés, español, francés, italiano |
 | Dependencias | ninguna – solo la biblioteca estándar de Python |

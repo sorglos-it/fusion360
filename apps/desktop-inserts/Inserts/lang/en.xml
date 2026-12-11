@@ -3,8 +3,8 @@
 <strings language="en">
   <string key="cmd.name">Inserts</string>
   <string key="cmd.tooltip">Inserts
-Holes for heat-set threaded inserts (Ruthex, JLC3DP or your own) at every clicked point.</string>
-  <string key="in.maker">Maker</string>
+Holes for threaded inserts, nuts and screw heads at every clicked point.</string>
+  <string key="in.maker">Maker / standard</string>
   <string key="maker.ruthex">Ruthex</string>
   <string key="maker.jlc3dp">JLC3DP</string>
   <string key="maker.custom">Custom</string>
@@ -18,9 +18,7 @@ Holes for heat-set threaded inserts (Ruthex, JLC3DP or your own) at every clicke
   <string key="in.save">Save as template</string>
   <string key="in.info">Hole</string>
   <string key="in.points">Points</string>
-  <string key="in.points.prompt">Sketch points, circles, construction points, corners or a spot on a planar face</string>
-  <string key="in.face">Face</string>
-  <string key="in.face.prompt">Planar face for construction points and corners</string>
+  <string key="in.points.prompt">Sketch points, circles or a spot on a planar face</string>
   <string key="in.flip">Flip direction</string>
   <string key="info.hole">Hole Ø {0} mm, depth {1} mm</string>
   <string key="info.counterbore">Counterbore Ø {0} mm, {1} mm deep</string>
@@ -29,7 +27,6 @@ Holes for heat-set threaded inserts (Ruthex, JLC3DP or your own) at every clicke
   <string key="info.invalid">Diameter and depth must be greater than 0; a counterbore must be wider than the hole and shallower than it.</string>
   <string key="err.bad_hole">Diameter and depth must be greater than 0; a counterbore must be wider than the hole and shallower than it.</string>
   <string key="err.no_points">Select at least one point.</string>
-  <string key="err.need_face">A construction point or corner needs a planar face to drill into.</string>
   <string key="err.template_name">Enter a name for the template.</string>
   <string key="msg.panel_missing">No matching toolbar panel found.</string>
   <string key="msg.exec_failed">Could not create the holes:
@@ -40,4 +37,16 @@ Holes for heat-set threaded inserts (Ruthex, JLC3DP or your own) at every clicke
 {0}</string>
   <string key="msg.stop_failed">Stop failed:
 {0}</string>
+  <string key="maker.hexnut">Hex nut ISO 4032</string>
+  <string key="maker.squarenut">Square nut DIN 562</string>
+  <string key="maker.countersunk">Countersunk screw ISO 10642</string>
+  <string key="maker.socket">Socket head screw ISO 4762</string>
+  <string key="maker.buttonhead">Button head screw ISO 7380</string>
+  <string key="in.play">Play</string>
+  <string key="in.rotation">Rotation</string>
+  <string key="info.nut">Nut pocket {0} mm across flats, {1} mm deep</string>
+  <string key="info.countersink">Countersink Ø {0} mm, 90°</string>
+  <string key="info.head">Head pocket Ø {0} mm, {1} mm deep</string>
+  <string key="info.bore">Through hole Ø {0} mm</string>
+  <string key="err.bad_play">The play must be between 0 and 2 mm.</string>
 </strings>

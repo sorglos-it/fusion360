@@ -2,8 +2,7 @@
 
 | Mensaje o síntoma | Causa | Qué hacer |
 | --- | --- | --- |
-| OK permanece gris | ningún punto, agujero imposible o una esquina sin cara | revise la selección y los valores personalizados |
-| Un punto de construcción o una esquina necesita una cara plana | el punto solo no indica en qué cara taladrar | seleccione una **Cara** |
+| OK permanece gris | ningún punto o agujero imposible | revise la selección y los valores personalizados |
 | Introduzca un nombre para la plantilla | *Guardar como plantilla* con el nombre vacío | escriba primero un nombre |
 | Los agujeros apuntan hacia fuera de la pieza | la normal del croquis apunta en sentido contrario | marque **Invertir dirección** |
 | Ningún agujero en un cuerpo de otro componente | los agujeros van al componente activo | active primero ese componente |

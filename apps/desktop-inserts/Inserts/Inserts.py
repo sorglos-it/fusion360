@@ -9,6 +9,7 @@ templates live in inserts_data.py; the shared machinery in inserts_core.py.
 """
 
 import os
+import math
 import sys
 import importlib
 
@@ -48,8 +49,9 @@ IN_CB_DEPTH = 'insCbDepth'
 IN_NAME = 'insName'
 IN_SAVE = 'insSave'
 IN_POINTS = 'insPoints'
-IN_FACE = 'insFace'
 IN_FLIP = 'insFlip'
+IN_PLAY = 'insPlay'
+IN_ROT = 'insRot'
 
 CUSTOM_INPUTS = (IN_DIA, IN_DEPTH, IN_CB_DIA, IN_CB_DEPTH, IN_NAME, IN_SAVE)
 
@@ -110,67 +112,131 @@ def read_inputs(inputs):
     maker = _maker(inputs)
     size = _size(inputs)
     hole = _custom_hole(inputs) if maker == 'custom' else data.hole(maker, size)
+    play = _mm(inputs.itemById(IN_PLAY).value)
+    rotation = math.degrees(inputs.itemById(IN_ROT).value)
 
     targets = []
     points = inputs.itemById(IN_POINTS)
     for i in range(points.selectionCount):
         sel = points.selection(i)
         targets.append((sel.entity, sel.point))
-    face_input = inputs.itemById(IN_FACE)
-    face = face_input.selection(0).entity if face_input.selectionCount else None
-    return dict(maker=maker, size=size, hole=hole, targets=targets, face=face,
-                flip=inputs.itemById(IN_FLIP).value)
+    return dict(maker=maker, size=size, hole=hole, targets=targets,
+                flip=inputs.itemById(IN_FLIP).value, play=play, rotation=rotation)
 
 
-def needs_face(entity):
-    """Construction points and body corners do not say which face to drill."""
-    return _is(entity, adsk.fusion.ConstructionPoint) or _is(entity, adsk.fusion.BRepVertex)
+def is_insert(entry):
+    return bool(entry) and entry.get('kind', 'hole') == 'hole'
 
 
 def validate(values):
-    if not data.valid_hole(values['hole']):
+    entry = values['hole']
+    if is_insert(entry) and not data.valid_hole(entry):
         fail('err.bad_hole')
+    if not entry:
+        fail('err.bad_hole')
+    if not is_insert(entry) and not 0 <= values.get('play', 0) < 2:
+        fail('err.bad_play')
     if not values['targets']:
         fail('err.no_points')
-    if values['face'] is None and any(needs_face(e) for e, _ in values['targets']):
-        fail('err.need_face')
 
 
-def _hole_input(holes, hole):
-    V = adsk.core.ValueInput.createByReal
+def _v(mm):
+    return adsk.core.ValueInput.createByReal(mm / 10.0)
+
+
+def _insert_input(holes, hole):
     if hole.get('cb_diameter'):
-        inp = holes.createCounterboreInput(V(hole['diameter'] / 10.0),
-                                           V(hole['cb_diameter'] / 10.0),
-                                           V(hole['cb_depth'] / 10.0))
+        inp = holes.createCounterboreInput(_v(hole['diameter']), _v(hole['cb_diameter']),
+                                           _v(hole['cb_depth']))
     else:
-        inp = holes.createSimpleInput(V(hole['diameter'] / 10.0))
-    inp.setDistanceExtent(V(hole['depth'] / 10.0))
+        inp = holes.createSimpleInput(_v(hole['diameter']))
+    inp.setDistanceExtent(_v(hole['depth']))
     # Flat bottom: the insert needs the full depth, a drill tip only wastes it.
     inp.tipAngle = adsk.core.ValueInput.createByString('180 deg')
     return inp
 
 
+def _through(inp):
+    inp.setAllExtent(adsk.fusion.ExtentDirections.PositiveExtentDirection)
+    return inp
+
+
+def _place(inp, entity, click, values):
+    if _is(entity, adsk.fusion.SketchCircle):
+        inp.setPositionBySketchPoint(entity.centerSketchPoint)
+    elif _is(entity, adsk.fusion.SketchPoint):
+        inp.setPositionBySketchPoint(entity)
+    else:  # a planar face: the clicked spot
+        inp.setPositionByPoint(entity, click)
+    inp.isDefaultDirection = not values['flip']
+
+
+def _plane_and_centre(entity, click, values):
+    """Where the nut pocket is sketched, and its centre in model space."""
+    if _is(entity, adsk.fusion.SketchCircle):
+        return entity.parentSketch.referencePlane, entity.centerSketchPoint.worldGeometry
+    if _is(entity, adsk.fusion.SketchPoint):
+        return entity.parentSketch.referencePlane, entity.worldGeometry
+    return entity, click  # a planar face
+
+
+def _nut_pocket(component, entity, click, values, shape):
+    plane, centre = _plane_and_centre(entity, click, values)
+    sketch = component.sketches.add(plane)
+    c = sketch.modelToSketchSpace(centre)
+    pts = [adsk.core.Point3D.create(c.x + x / 10.0, c.y + y / 10.0, 0) for x, y in shape['corners']]
+    lines = sketch.sketchCurves.sketchLines
+    for i in range(len(pts)):
+        lines.addByTwoPoints(pts[i], pts[(i + 1) % len(pts)])
+    # The sketch may also hold projected edges; take the profile with the polygon's area.
+    area = data.polygon_area(shape['corners']) / 100.0
+    profile = min((sketch.profiles.item(i) for i in range(sketch.profiles.count)),
+                  key=lambda p: abs(p.areaProperties().area - area))
+    extrudes = component.features.extrudeFeatures
+    inp = extrudes.createInput(profile, adsk.fusion.FeatureOperations.CutFeatureOperation)
+    direction = (adsk.fusion.ExtentDirections.PositiveExtentDirection if values['flip']
+                 else adsk.fusion.ExtentDirections.NegativeExtentDirection)
+    inp.setOneSideExtent(adsk.fusion.DistanceExtentDefinition.create(_v(shape['depth'])), direction)
+    extrudes.add(inp)
+
+
 def build_result(values):
-    """One hole feature per clicked target."""
+    """One feature (two for a nut) per clicked target."""
     design = adsk.fusion.Design.cast(adsk.core.Application.get().activeProduct)
-    # shortcut: holes go into the active component; activate the component first
-    # when the target body sits in another one.
-    holes = design.activeComponent.features.holeFeatures
+    # shortcut: everything goes into the active component; activate the component
+    # first when the target body sits in another one.
+    component = design.activeComponent
+    holes = component.features.holeFeatures
+    entry = values['hole']
+    shape = data.cut(values['maker'], entry, values.get('play', 0), values.get('rotation', 0))
     for entity, click in values['targets']:
-        inp = _hole_input(holes, values['hole'])
-        if _is(entity, adsk.fusion.SketchCircle):
-            inp.setPositionBySketchPoint(entity.centerSketchPoint)
-        elif _is(entity, adsk.fusion.SketchPoint):
-            inp.setPositionBySketchPoint(entity)
-        elif _is(entity, adsk.fusion.BRepFace):
-            inp.setPositionByPoint(entity, click)
+        if shape['kind'] == 'hole':
+            inp = _insert_input(holes, shape)
+        elif shape['kind'] == 'countersink':
+            inp = _through(holes.createCountersinkInput(
+                _v(shape['bore']), _v(shape['cs_diameter']),
+                adsk.core.ValueInput.createByString('90 deg')))
+        elif shape['kind'] == 'counterbore':
+            inp = _through(holes.createCounterboreInput(
+                _v(shape['bore']), _v(shape['cb_diameter']), _v(shape['cb_depth'])))
         else:
-            inp.setPositionByPoint(values['face'], entity.geometry)
-        inp.isDefaultDirection = not values['flip']
+            _nut_pocket(component, entity, click, values, shape)
+            inp = _through(holes.createSimpleInput(_v(shape['bore'])))
+        _place(inp, entity, click, values)
         holes.add(inp)
 
 
-def info_text(maker, hole):
+def info_text(maker, hole, play=data.DEFAULT_PLAY):
+    if hole and not is_insert(hole):
+        shape = data.cut(maker, hole, play)
+        g = lambda v: '%g' % round(v, 2)  # noqa: E731
+        if shape['kind'] == 'nut':
+            text = T('info.nut', g(hole['s'] + 2 * play), g(shape['depth']))
+        elif shape['kind'] == 'countersink':
+            text = T('info.countersink', g(shape['cs_diameter']))
+        else:
+            text = T('info.head', g(shape['cb_diameter']), g(shape['cb_depth']))
+        return text + '\n' + T('info.bore', g(shape['bore']))
     if not data.valid_hole(hole):
         return T('info.invalid')
     text = T('info.hole', '%g' % hole['diameter'], '%g' % hole['depth'])
@@ -203,6 +269,8 @@ def refresh(inputs):
         maker = _maker(inputs)
         for key in CUSTOM_INPUTS:
             inputs.itemById(key).isVisible = maker == 'custom'
+        inputs.itemById(IN_PLAY).isVisible = maker in data.NORMS
+        inputs.itemById(IN_ROT).isVisible = maker in ('hexnut', 'squarenut')
         if maker == 'custom':
             template = data.load_templates().get(_size(inputs))
             if template:
@@ -214,7 +282,7 @@ def refresh(inputs):
             hole = _custom_hole(inputs)
         else:
             hole = data.hole(maker, _size(inputs))
-        inputs.itemById(IN_INFO).text = info_text(maker, hole)
+        inputs.itemById(IN_INFO).text = info_text(maker, hole, _mm(inputs.itemById(IN_PLAY).value))
     finally:
         _updating = False
 
@@ -238,16 +306,16 @@ def build_inputs(inputs):
     inputs.addValueInput(IN_CB_DEPTH, T('in.cb_depth'), 'mm', V((last.get('cb_depth') or 0) / 10.0))
     inputs.addStringValueInput(IN_NAME, T('in.name'), '')
     inputs.addBoolValueInput(IN_SAVE, T('in.save'), False, '', False)
+    inputs.addValueInput(IN_PLAY, T('in.play'), 'mm', V(last.get('play', data.DEFAULT_PLAY) / 10.0))
+    # Angles are radians internally; 'deg' is only the display unit.
+    inputs.addValueInput(IN_ROT, T('in.rotation'), 'deg',
+                         adsk.core.ValueInput.createByReal(math.radians(last.get('rotation', 0.0))))
     inputs.addTextBoxCommandInput(IN_INFO, T('in.info'), '', 4, True)
 
     selection = inputs.addSelectionInput(IN_POINTS, T('in.points'), T('in.points.prompt'))
-    for name in ('SketchPoints', 'SketchCircles', 'ConstructionPoints', 'Vertices', 'PlanarFaces'):
+    for name in ('SketchPoints', 'SketchCircles', 'PlanarFaces'):
         selection.addSelectionFilter(name)
     selection.setSelectionLimits(1, 0)
-
-    face = inputs.addSelectionInput(IN_FACE, T('in.face'), T('in.face.prompt'))
-    face.addSelectionFilter('PlanarFaces')
-    face.setSelectionLimits(0, 1)
 
     inputs.addBoolValueInput(IN_FLIP, T('in.flip'), True, '', bool(last.get('flip')))
     refresh(inputs)
@@ -257,9 +325,12 @@ def build_inputs(inputs):
 def remember(values):
     """Kept in last.json, so the next dialog - even after a restart - starts here."""
     hole = values['hole']
-    data.save_last(dict(maker=values['maker'], size=values['size'], flip=values['flip'],
-                        diameter=hole['diameter'], depth=hole['depth'],
-                        cb_diameter=hole.get('cb_diameter'), cb_depth=hole.get('cb_depth')))
+    last = dict(data.load_last(), maker=values['maker'], size=values['size'], flip=values['flip'],
+                play=values.get('play', data.DEFAULT_PLAY), rotation=values.get('rotation', 0.0))
+    if values['maker'] == 'custom':
+        last.update(diameter=hole['diameter'], depth=hole['depth'],
+                    cb_diameter=hole.get('cb_diameter'), cb_depth=hole.get('cb_depth'))
+    data.save_last(last)
 
 
 def save_template(inputs):
@@ -289,7 +360,7 @@ def on_input_changed(inputs, changed):
             save_template(inputs)
         except core.AddInError as err:
             adsk.core.Application.get().userInterface.messageBox(str(err), T('cmd.name'))
-    if changed.id in (IN_MAKER, IN_SIZE, IN_DIA, IN_DEPTH, IN_CB_DIA, IN_CB_DEPTH, IN_SAVE):
+    if changed.id in (IN_MAKER, IN_SIZE, IN_DIA, IN_DEPTH, IN_CB_DIA, IN_CB_DEPTH, IN_SAVE, IN_PLAY):
         refresh(inputs)
 
 

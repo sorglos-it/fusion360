@@ -8,7 +8,7 @@
 [![Donate](https://img.shields.io/badge/Donate-PayPal-00457C.svg?logo=paypal)](https://www.paypal.com/donate/?hosted_button_id=6CDEVZGJWTNQQ)
 
 Receiving holes for **heat-set threaded inserts** in Fusion 360, one click per hole. Choose Ruthex, JLC3DP or your
-own size, click sketch points, circles or spots on a planar face – each gets the hole the maker asks for. Part of
+own size – or a hex nut, square nut, countersunk, socket head or button head screw – click sketch points, circles or spots on a planar face – each gets the hole the maker asks for. Part of
 the [fusion360](../../README.md) repository.
 
 **Full documentation** in English, Deutsch, Italiano, Español and Français: [index.md](index.md).
@@ -28,13 +28,13 @@ the [fusion360](../../README.md) repository.
 
 | Field | Meaning |
 |---|---|
-| Maker | Ruthex, JLC3DP or Custom |
+| Maker / standard | Ruthex, JLC3DP, Custom, or a nut or screw standard |
+| Play, Rotation | nuts and screws only: clearance per side, turn of the nut pocket |
 | Size | from the maker's table; for Custom: *(new)* or one of your templates |
 | Hole diameter, depth, counterbore | Custom only; counterbore diameter 0 = none |
 | Template name, Save as template | Custom only; stores the values in `templates.json` |
 | Hole | read-only: the values that will be used |
-| Points | sketch points, circles (centre), construction points, corners, spots on a planar face |
-| Face | planar face for construction points and corners |
+| Points | sketch points, circles (centre), spots on a planar face |
 | Flip direction | turns the holes round |
 
 The last choice is remembered, also across restarts.

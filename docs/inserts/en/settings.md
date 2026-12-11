@@ -6,7 +6,7 @@ All values are in mm. *Depth* is the full depth of the hole; the bottom is flat.
 
 Source: size table (picture "GRÖSSE") on every Ruthex insert product page, for example
 <https://www.ruthex.de/products/ruthex-gewindeeinsatz-m3-100-stuck-rx-m3x5-7-messing-gewindebuchsen>, read on
-2026-12-07. Hole = Ø d3, depth = "L + 1 mm min", wall = "min. w". The inch rows are left out.
+2026-12-07. Hole = Ø d3, depth = "L + 1 mm min", wall = "min. w". The inch (UNC) rows are included; JLC3DP offers no inch inserts.
 
 | Size | Hole Ø | Depth | Min. wall |
 | --- | --- | --- | --- |
@@ -23,6 +23,18 @@ Source: size table (picture "GRÖSSE") on every Ruthex insert product page, for 
 | M6 (RX-M6x12.7) | 8.0 | 13.7 | 3.3 |
 | M8 (RX-M8x12.7) | 9.6 | 13.7 | 4.5 |
 | M10 | 12.0 | 13.7 | 6.0 |
+| #2-56 | 3.2 | 5.0 | 1.3 |
+| #4-40 Short | 4.0 | 4.56 | 1.6 |
+| #4-40 | 4.0 | 6.7 | 1.6 |
+| #6-32 Short | 4.8 | 4.8 | 1.8 |
+| #6-32 | 4.8 | 8.1 | 1.8 |
+| #8-32 Short | 5.6 | 5.7 | 2.1 |
+| #8-32 | 5.6 | 9.1 | 2.1 |
+| #10-24 / #10-32 UNF | 6.4 | 10.5 | 2.6 |
+| 1/4"-20 Short | 8.0 | 7.4 | 3.3 |
+| 1/4"-20 | 8.0 | 13.7 | 3.3 |
+| 5/16"-18 | 9.6 | 13.7 | 4.5 |
+| 3/8"-16 | 11.9 | 13.7 | 6.0 |
 
 ## JLC3DP
 
@@ -40,6 +52,22 @@ The page also asks for at least 3 mm wall, a flat area of 14 × 14 mm and a 2D d
 | M4 M4*5*4 | 4.6 | 6.0 | – |
 | M4 M4*5*8 | 4.6 | 10.0 | – |
 | M5 M5*6*5 | 5.9 | 7.0 | – |
+
+## Nuts and screws
+
+Nominal maximum sizes; the dialog adds the play. Sources are named in `inserts_data.py`: the ISO 4032 sample of the
+standard, otherwise standard tables on fasten.it and a clearance hole chart (secondary sources – the standards
+themselves are paid).
+
+| Size | Clearance ISO 273 | Hex nut s × m | Square nut s × m | Countersunk dk | Socket head dk × k | Button head dk × k |
+| --- | --- | --- | --- | --- | --- | --- |
+| M2 | 2.4 | 4 × 1.6 | 4 × 1.2 | – | 3.8 × 2 | – |
+| M2.5 | 2.9 | 5 × 2.0 | 5 × 1.6 | – | 4.5 × 2.5 | – |
+| M3 | 3.4 | 5.5 × 2.4 | 5.5 × 1.8 | 6.72 | 5.5 × 3 | 5.7 × 1.65 |
+| M4 | 4.5 | 7 × 3.2 | 7 × 2.2 | 8.96 | 7 × 4 | 7.6 × 2.2 |
+| M5 | 5.5 | 8 × 4.7 | 8 × 2.7 | 11.20 | 8.5 × 5 | 9.5 × 2.75 |
+| M6 | 6.6 | 10 × 5.2 | 10 × 3.2 | 13.44 | 10 × 6 | 10.5 × 3.3 |
+| M8 | 9.0 | 13 × 6.8 | 13 × 4.0 | 17.92 | 13 × 8 | 14 × 4.4 |
 
 ## Files the add-in writes
 

@@ -4,7 +4,7 @@ Inserts filetés crée dans Autodesk Fusion 360 les trous de réception pour ins
 
 | Information | Valeur |
 | --- | --- |
-| Version | 1.0.0.1 |
+| Version | 1.1.0.0 |
 | Fonctionne sous | Windows et macOS (manifeste : `windows\|mac`) |
 | Langues de l'interface | allemand, anglais, espagnol, français, italien |
 | Dépendances | aucune – uniquement la bibliothèque standard de Python |

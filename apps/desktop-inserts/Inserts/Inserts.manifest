@@ -10,7 +10,7 @@
         "fr-FR": "Trous pour inserts filetes a chaud (Ruthex, JLC3DP ou propres) a chaque point clique.",
         "it-IT": "Fori per inserti filettati a caldo (Ruthex, JLC3DP o propri) in ogni punto cliccato."
     },
-    "version": "1.0.0.1",
+    "version": "1.1.0.0",
     "runOnStartup": true,
     "supportedOS": "windows|mac",
     "editEnabled": true

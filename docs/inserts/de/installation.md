@@ -17,7 +17,7 @@ Den Ordner `apps/desktop-inserts/Inserts` in den Add-in-Ordner von Fusion kopier
 
 1. In Fusion: **Dienstprogramme → ADD-INS → Add-Ins**.
 2. *Inserts* wählen, *Beim Start ausführen* ankreuzen, **Ausführen** drücken.
-3. Die Schaltfläche liegt auf dem Reiter **SOLID** unter *Erstellen*. Ihr Name zeigt die Version, z. B. *Gewindeeinsätze (1.0.0.1)*.
+3. Die Schaltfläche liegt auf dem Reiter **SOLID** unter *Erstellen*. Ihr Name zeigt die Version, z. B. *Gewindeeinsätze (1.1.0.0)*.
 
 ## Entfernen
 

@@ -17,7 +17,7 @@ Copie la carpeta `apps/desktop-inserts/Inserts` en la carpeta de complementos de
 
 1. En Fusion: **Utilidades → ADD-INS → Add-Ins**.
 2. Seleccione *Inserts*, marque *Ejecutar al iniciar* y pulse **Ejecutar**.
-3. El botón está en la pestaña **SOLID**, en *Crear*. Su nombre muestra la versión, por ejemplo *Insertos roscados (1.0.0.1)*.
+3. El botón está en la pestaña **SOLID**, en *Crear*. Su nombre muestra la versión, por ejemplo *Insertos roscados (1.1.0.0)*.
 
 ## Desinstalación
 

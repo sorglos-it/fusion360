@@ -11,12 +11,11 @@
 ## Du clic au trou
 
 1. Chaque élément sélectionné est lu avec l'endroit où il a été cliqué.
-2. Les points d'esquisse et les centres de cercle placent le trou avec `setPositionBySketchPoint`. Une face utilise l'endroit cliqué,
-   les points de construction et les coins utilisent la face choisie, les deux avec `setPositionByPoint`.
+2. Les points d'esquisse et les centres de cercle placent le trou avec `setPositionBySketchPoint`. Une face utilise l'endroit cliqué
+   avec `setPositionByPoint`.
 3. Avec un lamage, le trou est un trou lamé, sinon un trou simple ; la profondeur est une étendue par distance.
 4. Chaque endroit devient une fonction de trou à part dans le composant actif.
 
 ## Vérifications
 
-Le bouton OK reste grisé tant que le trou est impossible (diamètre ou profondeur 0, lamage plus étroit que le trou ou
-plus profond que lui), qu'aucun point n'est sélectionné, ou qu'un point de construction ou un coin n'a pas de face.
+Le bouton OK reste grisé tant que le trou est impossible (diamètre ou profondeur 0, lamage plus étroit que le trou ou plus profond que lui) ou qu'aucun point n'est sélectionné.

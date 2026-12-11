@@ -5,7 +5,7 @@ the size once, click the spots, and every spot gets the hole the maker asks for 
 
 | Fact | Value |
 | --- | --- |
-| Version | 1.0.0.1 |
+| Version | 1.1.0.0 |
 | Works on | Windows and macOS (manifest: `windows\|mac`) |
 | Interface languages | German, English, Spanish, French, Italian |
 | Dependencies | none – Python standard library only |

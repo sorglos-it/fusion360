@@ -45,12 +45,36 @@ for maker in ('ruthex', 'jlc3dp'):
               for s in rows), '%s: no value off by a factor of ten' % maker)
 check(data.hole('ruthex', 'M3 (RX-M3x5.7)')['diameter'] == 4.0, 'Ruthex M3 hole is 4.0 mm (d3)')
 check(abs(data.hole('ruthex', 'M3 (RX-M3x5.7)')['depth'] - 6.7) < 1e-9, 'Ruthex M3 depth is L + 1 = 6.7 mm')
+check(abs(data.hole('ruthex', '#6-32')['depth'] - 8.1) < 1e-9 and data.hole('ruthex', '3/8"-16')['diameter'] == 11.9,
+      'Ruthex UNC rows: #6-32 depth 7.1 + 1, 3/8"-16 hole 11.9')
 check(data.hole('jlc3dp', 'M3 TTH-M3*6.25-HD4.7')['cb_diameter'] == 4.7, 'JLC TTH has its 4.7 mm boss')
 check(not any(s.startswith('M2') for s in data.sizes('jlc3dp')), 'JLC3DP offers no M2')
 check(data.sizes('custom') == [] and data.hole('custom', 'x') is None, 'custom has no table')
 check(not data.valid_hole(dict(diameter=4, depth=6, cb_diameter=3, cb_depth=1)), 'counterbore narrower than hole is refused')
 check(not data.valid_hole(dict(diameter=4, depth=6, cb_diameter=5, cb_depth=None)), 'half a counterbore is refused')
 check(not data.valid_hole(dict(diameter=0, depth=6)), 'zero diameter is refused')
+
+print('== nuts and screws')
+import math  # noqa: E402
+check(set(data.NORMS) <= set(data.MAKERS), 'every standard is selectable')
+for maker in data.NORMS:
+    rows = data.sizes(maker)
+    check(rows and all(data.hole(maker, s)['bore'] > float(s[1:]) for s in rows),
+          '%s: every through hole is wider than the thread' % maker)
+hexagon = data.cut('hexnut', data.hole('hexnut', 'M3'), 0.2)
+check(len(hexagon['corners']) == 6, 'hex nut pocket has six corners')
+check(abs(min(abs(y) for _, y in hexagon['corners']) - 0) < 1e-9
+      and abs(max(y for _, y in hexagon['corners']) - 2.95) < 1e-9,
+      'hex pocket is 5.5 + 2 x 0.2 = 5.9 mm across flats')
+check(abs(hexagon['depth'] - 2.6) < 1e-9 and hexagon['bore'] == 3.4, 'hex pocket depth m + play, ISO 273 bore')
+square = data.cut('squarenut', data.hole('squarenut', 'M4'), 0.0, 45)
+check(abs(data.polygon_area(square['corners']) - 49.0) < 1e-6, 'square pocket area s^2, also rotated')
+check(abs(max(x for x, _ in square['corners']) - 7.0 / math.sqrt(2)) < 1e-9, 'rotation 45 puts a corner on the x axis')
+cs = data.cut('countersunk', data.hole('countersunk', 'M5'), 0.2)
+check(cs['kind'] == 'countersink' and abs(cs['cs_diameter'] - 11.6) < 1e-9, 'countersink dk + 2 x play')
+cb = data.cut('buttonhead', data.hole('buttonhead', 'M3'), 0.2)
+check(cb['kind'] == 'counterbore' and abs(cb['cb_depth'] - 1.85) < 1e-9, 'button head pocket k + play')
+check(data.cut('ruthex', data.hole('ruthex', 'M3 (RX-M3x5.7)'))['kind'] == 'hole', 'inserts stay plain holes')
 
 print('== templates and last choice')
 folder = tempfile.mkdtemp()
@@ -103,7 +127,7 @@ hole = data.hole('ruthex', 'M3 (RX-M3x5.7)')
 
 
 def error_of(**values):
-    base = dict(hole=hole, targets=[(entity('SketchPoint'), None)], face=None)
+    base = dict(hole=hole, targets=[(entity('SketchPoint'), None)])
     base.update(values)
     try:
         addin.validate(base)
@@ -115,11 +139,10 @@ def error_of(**values):
 check(error_of() is None, 'a sketch point alone is enough')
 check(error_of(targets=[(entity('BRepFace'), (0, 0, 0))]) is None, 'a click on a face is enough')
 check(error_of(targets=[]) == 'err.no_points', 'no point is refused')
-check(error_of(targets=[(entity('ConstructionPoint'), None)]) == 'err.need_face',
-      'a construction point without face is refused')
-check(error_of(targets=[(entity('BRepVertex'), None)], face=entity('BRepFace')) is None,
-      'a corner with a face is accepted')
 check(error_of(hole=None) == 'err.bad_hole', 'a missing hole is refused')
+nut = data.hole('hexnut', 'M3')
+check(error_of(hole=nut, play=0.2) is None, 'a hex nut with normal play is accepted')
+check(error_of(hole=nut, play=-0.1) == 'err.bad_play', 'negative play is refused')
 
 print()
 print('FAILED: %d' % len(failures) if failures else 'all checks passed')

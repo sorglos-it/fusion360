@@ -4,7 +4,7 @@ Gewindeeinsätze setzt in Autodesk Fusion 360 die Aufnahmebohrungen für Einschm
 
 | Angabe | Wert |
 | --- | --- |
-| Version | 1.0.0.1 |
+| Version | 1.1.0.0 |
 | Läuft unter | Windows und macOS (Manifest: `windows\|mac`) |
 | Oberflächensprachen | Deutsch, Englisch, Spanisch, Französisch, Italienisch |
 | Abhängigkeiten | keine – nur die Python-Standardbibliothek |

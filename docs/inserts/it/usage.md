@@ -7,8 +7,7 @@
 3. Scegliere la **Misura**. Il riquadro *Foro* mostra diametro, profondità, svasatura e spessore minimo della parete dalla tabella.
 4. Cliccare i punti in **Punti**. Se ne possono scegliere più d'uno. Sono accettati:
    - punti di schizzo e cerchi di schizzo (si usa il centro),
-   - un punto su una faccia piana (il foro va esattamente dove si è cliccato),
-   - punti di costruzione e spigoli del corpo – questi richiedono anche una **Faccia** in cui forare.
+   - un punto su una faccia piana (il foro va esattamente dove si è cliccato).
 5. L'anteprima mostra i fori. **Inverti direzione** li ribalta se puntano fuori dal pezzo.
 6. Premere **OK**. Ogni punto diventa una funzione di foro a sé nella linea temporale.
 
@@ -20,6 +19,22 @@ I punti selezionati prima di premere il pulsante vengono ripresi.
 2. Diametro della svasatura 0 significa nessuna svasatura.
 3. Inserire un **Nome del modello** e premere **Salva come modello**. Il modello compare ora sotto *Misura*.
 4. Scegliendo un modello si riempiono i campi; per aggiornarlo, modificare i valori e salvare con lo stesso nome.
+
+## Dadi e viti
+
+Sotto *Produttore / norma* ci sono anche cinque parti normalizzate. Ogni punto riceve una tasca e un foro passante
+attraverso tutto il pezzo (ISO 273, medio).
+
+| Scelta | Cosa viene tagliato |
+| --- | --- |
+| Dado esagonale ISO 4032 | tasca esagonale, profondità = altezza del dado + gioco |
+| Dado quadro DIN 562 | tasca quadrata, profondità = altezza del dado + gioco |
+| Vite a testa svasata ISO 10642 | svasatura a 90°, diametro = testa + 2 × gioco |
+| Vite a testa cilindrica ISO 4762 | lamatura per la testa, testa + gioco |
+| Vite a testa bombata ISO 7380 | lamatura per la testa, testa + gioco |
+
+- Il **Gioco** (predefinito 0.2 mm) viene aggiunto su ogni lato della tasca, così i pezzi stampati si adattano. Non proviene da una norma.
+- La **Rotazione** ruota la tasca del dado; a 0° un lato è lungo l'asse x dello schizzo.
 
 ## Cosa viene ricordato
 

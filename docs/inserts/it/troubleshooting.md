@@ -2,8 +2,7 @@
 
 | Messaggio o sintomo | Causa | Cosa fare |
 | --- | --- | --- |
-| OK resta grigio | nessun punto, foro impossibile o uno spigolo senza faccia | controllare la selezione e i valori personalizzati |
-| Un punto di costruzione o uno spigolo richiede una faccia piana | il punto da solo non dice in quale faccia forare | selezionare una **Faccia** |
+| OK resta grigio | nessun punto o foro impossibile | controllare la selezione e i valori personalizzati |
 | Inserire un nome per il modello | *Salva come modello* con nome vuoto | digitare prima un nome |
 | I fori puntano fuori dal pezzo | la normale dello schizzo punta nell'altra direzione | spuntare **Inverti direzione** |
 | Nessun foro in un corpo di un altro componente | i fori vanno nel componente attivo | attivare prima quel componente |

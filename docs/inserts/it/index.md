@@ -4,7 +4,7 @@ Inserti filettati crea in Autodesk Fusion 360 i fori di alloggiamento per gli in
 
 | Dato | Valore |
 | --- | --- |
-| Versione | 1.0.0.1 |
+| Versione | 1.1.0.0 |
 | Funziona su | Windows e macOS (manifest: `windows\|mac`) |
 | Lingue dell'interfaccia | tedesco, inglese, spagnolo, francese, italiano |
 | Dipendenze | nessuna – solo la libreria standard di Python |

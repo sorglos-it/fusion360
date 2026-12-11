@@ -3,8 +3,8 @@
 <strings language="fr">
   <string key="cmd.name">Inserts filetés</string>
   <string key="cmd.tooltip">Inserts filetés
-Trous pour inserts filetés à chaud (Ruthex, JLC3DP ou cotes propres) à chaque point cliqué.</string>
-  <string key="in.maker">Fabricant</string>
+Trous pour inserts filetés, écrous et têtes de vis à chaque point cliqué.</string>
+  <string key="in.maker">Fabricant / norme</string>
   <string key="maker.ruthex">Ruthex</string>
   <string key="maker.jlc3dp">JLC3DP</string>
   <string key="maker.custom">Personnalisé</string>
@@ -18,9 +18,7 @@ Trous pour inserts filetés à chaud (Ruthex, JLC3DP ou cotes propres) à chaque
   <string key="in.save">Enregistrer comme modèle</string>
   <string key="in.info">Trou</string>
   <string key="in.points">Points</string>
-  <string key="in.points.prompt">Points d'esquisse, cercles, points de construction, sommets ou un endroit sur une face plane</string>
-  <string key="in.face">Face</string>
-  <string key="in.face.prompt">Face plane pour points de construction et sommets</string>
+  <string key="in.points.prompt">Points d'esquisse, cercles ou un endroit sur une face plane</string>
   <string key="in.flip">Inverser la direction</string>
   <string key="info.hole">Trou Ø {0} mm, profondeur {1} mm</string>
   <string key="info.counterbore">Lamage Ø {0} mm, profond de {1} mm</string>
@@ -29,7 +27,6 @@ Trous pour inserts filetés à chaud (Ruthex, JLC3DP ou cotes propres) à chaque
   <string key="info.invalid">Diamètre et profondeur doivent être supérieurs à 0 ; un lamage doit être plus large que le trou et moins profond.</string>
   <string key="err.bad_hole">Diamètre et profondeur doivent être supérieurs à 0 ; un lamage doit être plus large que le trou et moins profond.</string>
   <string key="err.no_points">Sélectionnez au moins un point.</string>
-  <string key="err.need_face">Un point de construction ou un sommet a besoin d'une face plane où percer.</string>
   <string key="err.template_name">Saisissez un nom pour le modèle.</string>
   <string key="msg.panel_missing">Aucun panneau adapté trouvé.</string>
   <string key="msg.exec_failed">Impossible de créer les trous :
@@ -40,4 +37,16 @@ Trous pour inserts filetés à chaud (Ruthex, JLC3DP ou cotes propres) à chaque
 {0}</string>
   <string key="msg.stop_failed">Échec de l'arrêt :
 {0}</string>
+  <string key="maker.hexnut">Écrou hexagonal ISO 4032</string>
+  <string key="maker.squarenut">Écrou carré DIN 562</string>
+  <string key="maker.countersunk">Vis à tête fraisée ISO 10642</string>
+  <string key="maker.socket">Vis à tête cylindrique ISO 4762</string>
+  <string key="maker.buttonhead">Vis à tête bombée ISO 7380</string>
+  <string key="in.play">Jeu</string>
+  <string key="in.rotation">Rotation</string>
+  <string key="info.nut">Logement d'écrou {0} mm sur plats, profond de {1} mm</string>
+  <string key="info.countersink">Fraisure Ø {0} mm, 90°</string>
+  <string key="info.head">Logement de tête Ø {0} mm, profond de {1} mm</string>
+  <string key="info.bore">Trou de passage Ø {0} mm</string>
+  <string key="err.bad_play">Le jeu doit être compris entre 0 et 2 mm.</string>
 </strings>

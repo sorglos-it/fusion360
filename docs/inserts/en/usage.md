@@ -7,8 +7,7 @@
 3. Pick the **Size**. The box *Hole* shows diameter, depth, counterbore and minimum wall from the table.
 4. Click the spots in **Points**. Several at once are fine. Accepted are:
    - sketch points and sketch circles (the centre is used),
-   - a spot on a planar face (the hole goes exactly where you clicked),
-   - construction points and body corners – these also need a **Face** to drill into.
+   - a spot on a planar face (the hole goes exactly where you clicked).
 5. The preview shows the holes. **Flip direction** turns them round if they point out of the part.
 6. Press **OK**. Every spot becomes its own hole feature in the timeline.
 
@@ -20,6 +19,22 @@ Points selected before pressing the button are taken over.
 2. Counterbore diameter 0 means no counterbore.
 3. Enter a **Template name** and press **Save as template**. The template now appears under *Size*.
 4. Picking a template fills the fields; change them and save under the same name to update it.
+
+## Nuts and screws
+
+Under *Maker / standard* there are also five standard parts. Each spot gets a pocket and a clearance hole through
+the whole part (ISO 273, medium).
+
+| Choice | What is cut |
+| --- | --- |
+| Hex nut ISO 4032 | hexagonal pocket, depth = nut height + play |
+| Square nut DIN 562 | square pocket, depth = nut height + play |
+| Countersunk screw ISO 10642 | 90° countersink, diameter = head + 2 × play |
+| Socket head screw ISO 4762 | counterbore for the head, head + play |
+| Button head screw ISO 7380 | counterbore for the head, head + play |
+
+- **Play** (default 0.2 mm) is added to every side of the pocket so printed parts fit. It is not from a standard.
+- **Rotation** turns the nut pocket; at 0° one flat lies along the sketch's x axis.
 
 ## What is remembered
 

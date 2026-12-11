@@ -17,7 +17,7 @@ Copy the folder `apps/desktop-inserts/Inserts` into Fusion's add-in folder:
 
 1. In Fusion: **Utilities → ADD-INS → Add-Ins**.
 2. Select *Inserts*, tick *Run on Startup*, press **Run**.
-3. The button sits on the **SOLID** tab under *Create*. Its name shows the version, e.g. *Inserts (1.0.0.1)*.
+3. The button sits on the **SOLID** tab under *Create*. Its name shows the version, e.g. *Inserts (1.1.0.0)*.
 
 ## Removal
 

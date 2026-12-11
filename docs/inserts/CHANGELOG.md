@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0.0 – 2026-12-07
+
+- New choices: hex nut ISO 4032, square nut DIN 562, countersunk screw ISO 10642, socket head screw ISO 4762 and
+  button head screw ISO 7380. Each spot gets the pocket or countersink and a clearance hole (ISO 273 medium).
+- New fields *Play* (default 0.2 mm) and *Rotation* for nut pockets. Nut pockets are a sketch and a cut extrusion.
+- Ruthex inch (UNC) inserts #2-56 to 3/8"-16 from the same size table. JLC3DP offers no inch inserts.
+- The *Face* field is gone, and with it construction points and body corners as targets: sketch points, circles
+  and clicks on a planar face cover the need.
+- Not yet tested in Fusion.
+
 ## 1.0.0.1 – 2026-12-07
 
 - Holes have a flat bottom (tip angle 180°) instead of a drill tip; the insert gets the full depth.
