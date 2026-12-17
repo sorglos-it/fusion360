@@ -4,7 +4,7 @@
 
 | Archivo | Función |
 | --- | --- |
-| `Inserts.py` | cuadro de diálogo, vista previa, creación de agujeros |
+| `Inserts.py` | cuadro de diálogo, creación de agujeros |
 | `inserts_data.py` | tablas de agujeros, plantillas, última elección – sin importar Fusion, se puede probar sin conexión |
 | `inserts_core.py` | mecanismo común de la plantilla base: idiomas, controladores, botón de la barra de herramientas |
 

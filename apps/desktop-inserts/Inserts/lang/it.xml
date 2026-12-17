@@ -37,7 +37,10 @@ Fori per inserti filettati, dadi e teste di viti in ogni punto cliccato.</string
 {0}</string>
   <string key="msg.stop_failed">Arresto non riuscito:
 {0}</string>
+  <string key="maker.bore">Foro passante</string>
+  <string key="in.through">Passante</string>
   <string key="maker.hexnut">Dado esagonale ISO 4032</string>
+  <string key="maker.locknut">Dado autobloccante DIN 985</string>
   <string key="maker.squarenut">Dado quadro DIN 562</string>
   <string key="maker.countersunk">Vite a testa svasata ISO 10642</string>
   <string key="maker.socket">Vite a testa cilindrica ISO 4762</string>

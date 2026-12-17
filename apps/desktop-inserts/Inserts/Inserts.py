@@ -50,6 +50,7 @@ IN_NAME = 'insName'
 IN_SAVE = 'insSave'
 IN_POINTS = 'insPoints'
 IN_FLIP = 'insFlip'
+IN_THROUGH = 'insThrough'
 IN_PLAY = 'insPlay'
 IN_ROT = 'insRot'
 
@@ -120,7 +121,9 @@ def read_inputs(inputs):
     for i in range(points.selectionCount):
         sel = points.selection(i)
         targets.append((sel.entity, sel.point))
-    return dict(maker=maker, size=size, hole=hole, targets=targets,
+    through = inputs.itemById(IN_THROUGH).value
+    depth = _mm(inputs.itemById(IN_DEPTH).value)
+    return dict(maker=maker, size=size, hole=hole, targets=targets, through=through, depth=depth,
                 flip=inputs.itemById(IN_FLIP).value, play=play, rotation=rotation)
 
 
@@ -134,7 +137,11 @@ def validate(values):
         fail('err.bad_hole')
     if not entry:
         fail('err.bad_hole')
-    if not is_insert(entry) and not 0 <= values.get('play', 0) < 2:
+    if entry and entry.get('kind') == 'bore' and not values.get('through', True) \
+            and not values.get('depth', 0) > 0:
+        fail('err.bad_hole')
+    if (not is_insert(entry) or values.get('maker') in data.PLAY_INSERTS) \
+            and not 0 <= values.get('play', 0) < 2:
         fail('err.bad_play')
     if not values['targets']:
         fail('err.no_points')
@@ -157,7 +164,15 @@ def _insert_input(holes, hole):
 
 
 def _through(inp):
-    inp.setAllExtent(adsk.fusion.ExtentDirections.PositiveExtentDirection)
+    """A hole deeper than the whole model, in the same direction the insert holes use.
+
+    "Through all" left a skin or a core in the hole, and Fusion refuses a
+    symmetric one. A plain depth past every body behaves like the insert holes.
+    """
+    box = adsk.fusion.Design.cast(adsk.core.Application.get().activeProduct).rootComponent.boundingBox
+    depth_cm = box.minPoint.distanceTo(box.maxPoint) + 1.0
+    inp.setDistanceExtent(adsk.core.ValueInput.createByReal(depth_cm))
+    inp.tipAngle = adsk.core.ValueInput.createByString('180 deg')
     return inp
 
 
@@ -169,31 +184,41 @@ def _place(inp, entity, click, values):
     else:  # a planar face: the clicked spot
         inp.setPositionByPoint(entity, click)
     inp.isDefaultDirection = not values['flip']
+    # Never a thread: insert, nut and screw holes are plain, whatever the hole dialog used last.
+    inp.setToSimpleHole()
 
 
-def _plane_and_centre(entity, click, values):
-    """Where the nut pocket is sketched, and its centre in model space."""
+def _sketch_and_centre(component, entity, click):
+    """Sketch to draw the nut pocket in, and its centre in that sketch.
+
+    A sketch point's own sketch is reused: asking a sketch on a body face for its
+    referencePlane fails once later features changed that face.
+    """
     if _is(entity, adsk.fusion.SketchCircle):
-        return entity.parentSketch.referencePlane, entity.centerSketchPoint.worldGeometry
+        return entity.parentSketch, entity.centerSketchPoint.geometry
     if _is(entity, adsk.fusion.SketchPoint):
-        return entity.parentSketch.referencePlane, entity.worldGeometry
-    return entity, click  # a planar face
+        return entity.parentSketch, entity.geometry
+    sketch = component.sketches.add(entity)  # a planar face
+    return sketch, sketch.modelToSketchSpace(click)
 
 
 def _nut_pocket(component, entity, click, values, shape):
-    plane, centre = _plane_and_centre(entity, click, values)
-    sketch = component.sketches.add(plane)
-    c = sketch.modelToSketchSpace(centre)
+    sketch, c = _sketch_and_centre(component, entity, click)
     pts = [adsk.core.Point3D.create(c.x + x / 10.0, c.y + y / 10.0, 0) for x, y in shape['corners']]
     lines = sketch.sketchCurves.sketchLines
     for i in range(len(pts)):
         lines.addByTwoPoints(pts[i], pts[(i + 1) % len(pts)])
-    # The sketch may also hold projected edges; take the profile with the polygon's area.
-    area = data.polygon_area(shape['corners']) / 100.0
-    profile = min((sketch.profiles.item(i) for i in range(sketch.profiles.count)),
-                  key=lambda p: abs(p.areaProperties().area - area))
+    # A circle or projected edge can split the polygon: cut every profile inside it.
+    xs, ys = [p.x for p in pts], [p.y for p in pts]
+    eps = 1e-4
+    profiles = adsk.core.ObjectCollection.create()
+    for i in range(sketch.profiles.count):
+        box = sketch.profiles.item(i).boundingBox
+        if (box.minPoint.x >= min(xs) - eps and box.maxPoint.x <= max(xs) + eps
+                and box.minPoint.y >= min(ys) - eps and box.maxPoint.y <= max(ys) + eps):
+            profiles.add(sketch.profiles.item(i))
     extrudes = component.features.extrudeFeatures
-    inp = extrudes.createInput(profile, adsk.fusion.FeatureOperations.CutFeatureOperation)
+    inp = extrudes.createInput(profiles, adsk.fusion.FeatureOperations.CutFeatureOperation)
     direction = (adsk.fusion.ExtentDirections.PositiveExtentDirection if values['flip']
                  else adsk.fusion.ExtentDirections.NegativeExtentDirection)
     inp.setOneSideExtent(adsk.fusion.DistanceExtentDefinition.create(_v(shape['depth'])), direction)
@@ -212,6 +237,13 @@ def build_result(values):
     for entity, click in values['targets']:
         if shape['kind'] == 'hole':
             inp = _insert_input(holes, shape)
+        elif shape['kind'] == 'bore':
+            inp = holes.createSimpleInput(_v(shape['diameter']))
+            if values['through']:
+                _through(inp)
+            else:
+                inp.setDistanceExtent(_v(values['depth']))
+                inp.tipAngle = adsk.core.ValueInput.createByString('180 deg')
         elif shape['kind'] == 'countersink':
             inp = _through(holes.createCountersinkInput(
                 _v(shape['bore']), _v(shape['cs_diameter']),
@@ -220,16 +252,25 @@ def build_result(values):
             inp = _through(holes.createCounterboreInput(
                 _v(shape['bore']), _v(shape['cb_diameter']), _v(shape['cb_depth'])))
         else:
-            _nut_pocket(component, entity, click, values, shape)
             inp = _through(holes.createSimpleInput(_v(shape['bore'])))
         _place(inp, entity, click, values)
-        holes.add(inp)
+        try:
+            holes.add(inp)
+        except RuntimeError:
+            # Pointing into the air ("no target body"): the other side is the part.
+            inp.isDefaultDirection = not inp.isDefaultDirection
+            holes.add(inp)
+        if shape['kind'] == 'nut':
+            # After the bore: the pocket removes the face the bore would start on.
+            _nut_pocket(component, entity, click, dict(values, flip=not inp.isDefaultDirection), shape)
 
 
 def info_text(maker, hole, play=data.DEFAULT_PLAY):
     if hole and not is_insert(hole):
         shape = data.cut(maker, hole, play)
         g = lambda v: '%g' % round(v, 2)  # noqa: E731
+        if shape['kind'] == 'bore':
+            return T('info.bore', g(shape['diameter']))
         if shape['kind'] == 'nut':
             text = T('info.nut', g(hole['s'] + 2 * play), g(shape['depth']))
         elif shape['kind'] == 'countersink':
@@ -239,7 +280,8 @@ def info_text(maker, hole, play=data.DEFAULT_PLAY):
         return text + '\n' + T('info.bore', g(shape['bore']))
     if not data.valid_hole(hole):
         return T('info.invalid')
-    text = T('info.hole', '%g' % hole['diameter'], '%g' % hole['depth'])
+    hole = data.cut(maker, hole, play)
+    text = T('info.hole', '%g' % round(hole['diameter'], 2), '%g' % hole['depth'])
     if hole.get('cb_diameter'):
         text += '\n' + T('info.counterbore', '%g' % hole['cb_diameter'], '%g' % hole['cb_depth'])
     if hole.get('wall'):
@@ -269,8 +311,12 @@ def refresh(inputs):
         maker = _maker(inputs)
         for key in CUSTOM_INPUTS:
             inputs.itemById(key).isVisible = maker == 'custom'
-        inputs.itemById(IN_PLAY).isVisible = maker in data.NORMS
-        inputs.itemById(IN_ROT).isVisible = maker in ('hexnut', 'squarenut')
+        inputs.itemById(IN_PLAY).isVisible = maker in data.NORMS + data.PLAY_INSERTS
+        inputs.itemById(IN_ROT).isVisible = maker in ('hexnut', 'locknut', 'squarenut')
+        through = inputs.itemById(IN_THROUGH)
+        through.isVisible = maker == 'bore'
+        if maker == 'bore':
+            inputs.itemById(IN_DEPTH).isVisible = not through.value
         if maker == 'custom':
             template = data.load_templates().get(_size(inputs))
             if template:
@@ -317,6 +363,7 @@ def build_inputs(inputs):
         selection.addSelectionFilter(name)
     selection.setSelectionLimits(1, 0)
 
+    inputs.addBoolValueInput(IN_THROUGH, T('in.through'), True, '', last.get('through', True))
     inputs.addBoolValueInput(IN_FLIP, T('in.flip'), True, '', bool(last.get('flip')))
     refresh(inputs)
     return selection
@@ -326,7 +373,10 @@ def remember(values):
     """Kept in last.json, so the next dialog - even after a restart - starts here."""
     hole = values['hole']
     last = dict(data.load_last(), maker=values['maker'], size=values['size'], flip=values['flip'],
-                play=values.get('play', data.DEFAULT_PLAY), rotation=values.get('rotation', 0.0))
+                play=values.get('play', data.DEFAULT_PLAY), rotation=values.get('rotation', 0.0),
+                through=values.get('through', True))
+    if values['maker'] == 'bore' and not values.get('through', True):
+        last['depth'] = values['depth']
     if values['maker'] == 'custom':
         last.update(diameter=hole['diameter'], depth=hole['depth'],
                     cb_diameter=hole.get('cb_diameter'), cb_depth=hole.get('cb_depth'))
@@ -353,6 +403,7 @@ def on_input_changed(inputs, changed):
         _updating = True
         try:
             fill_sizes(inputs, _maker(inputs))
+            inputs.itemById(IN_PLAY).value = data.default_play(_maker(inputs)) / 10.0
         finally:
             _updating = False
     if changed.id == IN_SAVE:
@@ -360,7 +411,7 @@ def on_input_changed(inputs, changed):
             save_template(inputs)
         except core.AddInError as err:
             adsk.core.Application.get().userInterface.messageBox(str(err), T('cmd.name'))
-    if changed.id in (IN_MAKER, IN_SIZE, IN_DIA, IN_DEPTH, IN_CB_DIA, IN_CB_DEPTH, IN_SAVE, IN_PLAY):
+    if changed.id in (IN_MAKER, IN_SIZE, IN_DIA, IN_DEPTH, IN_CB_DIA, IN_CB_DEPTH, IN_SAVE, IN_PLAY, IN_THROUGH):
         refresh(inputs)
 
 
@@ -382,20 +433,6 @@ class ExecuteHandler(adsk.core.CommandEventHandler):
             ui.messageBox(str(err), T('cmd.name'))
         except Exception:
             core.report(ui, S, 'msg.exec_failed')
-
-
-class PreviewHandler(adsk.core.CommandEventHandler):
-    def notify(self, args):
-        try:
-            _run_command(args.firingEvent.sender.commandInputs)
-            # False makes Fusion run execute again for the real result. Set it
-            # to True only when the preview already produced the final feature.
-            args.isValidResult = False
-        except Exception:
-            # The preview fires on every keystroke, including half-typed
-            # values. Staying silent here is deliberate; validateInputs greys
-            # out OK instead. Neither of them shows the user why.
-            pass
 
 
 class ValidateHandler(adsk.core.ValidateInputsEventHandler):
@@ -441,7 +478,6 @@ class CommandCreatedHandler(adsk.core.CommandCreatedEventHandler):
                 selection.addSelection(entity)
 
             _handlers.add(command.execute, ExecuteHandler())
-            _handlers.add(command.executePreview, PreviewHandler())
             _handlers.add(command.validateInputs, ValidateHandler())
             _handlers.add(command.inputChanged, InputChangedHandler())
         except Exception:

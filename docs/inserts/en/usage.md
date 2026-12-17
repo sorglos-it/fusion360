@@ -8,7 +8,7 @@
 4. Click the spots in **Points**. Several at once are fine. Accepted are:
    - sketch points and sketch circles (the centre is used),
    - a spot on a planar face (the hole goes exactly where you clicked).
-5. The preview shows the holes. **Flip direction** turns them round if they point out of the part.
+5. **Flip direction** turns the holes round if they come out of the wrong side; there is no preview.
 6. Press **OK**. Every spot becomes its own hole feature in the timeline.
 
 Points selected before pressing the button are taken over.
@@ -27,12 +27,15 @@ the whole part (ISO 273, medium).
 
 | Choice | What is cut |
 | --- | --- |
+| Clearance hole | plain hole, diameter = clearance (ISO 273 medium) + play (default 0), through all or to a depth |
 | Hex nut ISO 4032 | hexagonal pocket, depth = nut height + play |
+| Lock nut DIN 985 | hexagonal pocket, depth = total height with nylon ring + play |
 | Square nut DIN 562 | square pocket, depth = nut height + play |
 | Countersunk screw ISO 10642 | 90° countersink, diameter = head + 2 × play |
 | Socket head screw ISO 4762 | counterbore for the head, head + play |
 | Button head screw ISO 7380 | counterbore for the head, head + play |
 
+- **Through all** off shows the field *Hole depth* for a blind hole of that depth.
 - **Play** (default 0.2 mm) is added to every side of the pocket so printed parts fit. It is not from a standard.
 - **Rotation** turns the nut pocket; at 0° one flat lies along the sketch's x axis.
 

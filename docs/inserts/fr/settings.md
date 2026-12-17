@@ -6,7 +6,7 @@ Toutes les valeurs sont en mm. La *Profondeur* est la profondeur totale du trou 
 
 Source : tableau des tailles (image "GRÖSSE") sur chaque page produit des inserts Ruthex, par exemple
 <https://www.ruthex.de/products/ruthex-gewindeeinsatz-m3-100-stuck-rx-m3x5-7-messing-gewindebuchsen>, consulté le
-2026-12-07. Trou = Ø d3, profondeur = "L + 1 mm min", paroi = "min. w". Les lignes en pouces (UNC) sont incluses ; JLC3DP ne propose pas d'inserts en pouces.
+2026-12-07. Trou = Ø d3, profondeur = "L + 1 mm min", paroi = "min. w". Les lignes en pouces (UNC) sont incluses ; JLC3DP ne propose pas d'inserts en pouces. La boîte de dialogue ajoute le *Jeu* (0.2 mm par défaut) une fois au diamètre du trou comme tolérance d'impression ; 0 donne la valeur du tableau.
 
 | Taille | Trou Ø | Profondeur | Paroi min. |
 | --- | --- | --- | --- |
@@ -59,15 +59,41 @@ Cotes nominales maximales ; la boîte de dialogue ajoute le jeu. Les sources son
 de la ISO 4032, sinon des tableaux de normes sur fasten.it et un tableau de trous de passage (sources secondaires – les
 normes sont payantes).
 
-| Taille | Passage ISO 273 | Écrou hexagonal s × m | Écrou carré s × m | Tête fraisée dk | Tête cylindrique dk × k | Tête bombée dk × k |
-| --- | --- | --- | --- | --- | --- | --- |
-| M2 | 2.4 | 4 × 1.6 | 4 × 1.2 | – | 3.8 × 2 | – |
-| M2.5 | 2.9 | 5 × 2.0 | 5 × 1.6 | – | 4.5 × 2.5 | – |
-| M3 | 3.4 | 5.5 × 2.4 | 5.5 × 1.8 | 6.72 | 5.5 × 3 | 5.7 × 1.65 |
-| M4 | 4.5 | 7 × 3.2 | 7 × 2.2 | 8.96 | 7 × 4 | 7.6 × 2.2 |
-| M5 | 5.5 | 8 × 4.7 | 8 × 2.7 | 11.20 | 8.5 × 5 | 9.5 × 2.75 |
-| M6 | 6.6 | 10 × 5.2 | 10 × 3.2 | 13.44 | 10 × 6 | 10.5 × 3.3 |
-| M8 | 9.0 | 13 × 6.8 | 13 × 4.0 | 17.92 | 13 × 8 | 14 × 4.4 |
+| Taille | Passage ISO 273 | Écrou hexagonal s × m | Écrou autofreiné s × h | Écrou carré s × m | Tête fraisée dk | Tête cylindrique dk × k | Tête bombée dk × k |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| M2 | 2.4 | 4 × 1.6 | – | 4 × 1.2 | – | 3.8 × 2 | – |
+| M2.5 | 2.9 | 5 × 2.0 | – | 5 × 1.6 | – | 4.5 × 2.5 | – |
+| M3 | 3.4 | 5.5 × 2.4 | 5.5 × 4 | 5.5 × 1.8 | 6.72 | 5.5 × 3 | 5.7 × 1.65 |
+| M4 | 4.5 | 7 × 3.2 | 7 × 5 | 7 × 2.2 | 8.96 | 7 × 4 | 7.6 × 2.2 |
+| M5 | 5.5 | 8 × 4.7 | 8 × 5 | 8 × 2.7 | 11.20 | 8.5 × 5 | 9.5 × 2.75 |
+| M6 | 6.6 | 10 × 5.2 | 10 × 6 | 10 × 3.2 | 13.44 | 10 × 6 | 10.5 × 3.3 |
+| M8 | 9.0 | 13 × 6.8 | 13 × 8 | 13 × 4.0 | 17.92 | 13 × 8 | 14 × 4.4 |
+
+## Trous simples
+
+Trou de passage : métrique ISO 273 moyen ; pouces ajustement normal du tableau d'Albany County Fasteners (source secondaire), lu en pouces et converti. Ici le jeu est de 0 par défaut.
+
+| Taille | Pouces | mm |
+| --- | --- | --- |
+| M2 | – | 2.4 |
+| M2.5 | – | 2.9 |
+| M3 | – | 3.4 |
+| M4 | – | 4.5 |
+| M5 | – | 5.5 |
+| M6 | – | 6.6 |
+| M8 | – | 9.0 |
+| M10 | – | 11.0 |
+| M12 | – | 13.5 |
+| #2 | 0.0960 | 2.44 |
+| #4 | 0.1285 | 3.26 |
+| #6 | 0.1495 | 3.8 |
+| #8 | 0.1800 | 4.57 |
+| #10 | 0.2055 | 5.22 |
+| 1/4" | 0.2656 | 6.75 |
+| 5/16" | 0.3438 | 8.73 |
+| 3/8" | 0.4062 | 10.32 |
+| 7/16" | 0.4688 | 11.91 |
+| 1/2" | 0.5312 | 13.49 |
 
 ## Fichiers écrits par le module
 

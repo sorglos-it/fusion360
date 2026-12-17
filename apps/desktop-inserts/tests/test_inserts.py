@@ -59,7 +59,11 @@ import math  # noqa: E402
 check(set(data.NORMS) <= set(data.MAKERS), 'every standard is selectable')
 for maker in data.NORMS:
     rows = data.sizes(maker)
-    check(rows and all(data.hole(maker, s)['bore'] > float(s[1:]) for s in rows),
+    # Thread size in mm: metric from the name, inch from the bore table's own diameter order.
+    holes = [data.cut(maker, data.hole(maker, s), 0)['diameter' if maker == 'bore' else 'bore']
+             for s in rows]
+    metric = [(float(s[1:]), h) for s, h in zip(rows, holes) if s.startswith('M')]
+    check(rows and all(h >= t for t, h in metric) and all(h > 0 for h in holes),
           '%s: every through hole is wider than the thread' % maker)
 hexagon = data.cut('hexnut', data.hole('hexnut', 'M3'), 0.2)
 check(len(hexagon['corners']) == 6, 'hex nut pocket has six corners')
@@ -67,6 +71,12 @@ check(abs(min(abs(y) for _, y in hexagon['corners']) - 0) < 1e-9
       and abs(max(y for _, y in hexagon['corners']) - 2.95) < 1e-9,
       'hex pocket is 5.5 + 2 x 0.2 = 5.9 mm across flats')
 check(abs(hexagon['depth'] - 2.6) < 1e-9 and hexagon['bore'] == 3.4, 'hex pocket depth m + play, ISO 273 bore')
+bore = data.cut('bore', data.hole('bore', 'M5'), data.default_play('bore'))
+check(bore['kind'] == 'bore' and bore['diameter'] == 5.5, 'M5 clearance hole ISO 273 = 5.5 with default play 0')
+check(data.default_play('hexnut') == 0.2, 'other kinds keep 0.2 play')
+check(data.hole('bore', '#10')['d'] == 5.22 and data.hole('bore', 'M12')['d'] == 13.5, 'UNC #10 = 5.22 mm, M12 = 13.5 mm')
+lock = data.cut('locknut', data.hole('locknut', 'M6'), 0.2)
+check(len(lock['corners']) == 6 and abs(lock['depth'] - 6.2) < 1e-9, 'lock nut DIN 985: hex pocket, h + play')
 square = data.cut('squarenut', data.hole('squarenut', 'M4'), 0.0, 45)
 check(abs(data.polygon_area(square['corners']) - 49.0) < 1e-6, 'square pocket area s^2, also rotated')
 check(abs(max(x for x, _ in square['corners']) - 7.0 / math.sqrt(2)) < 1e-9, 'rotation 45 puts a corner on the x axis')
@@ -75,6 +85,10 @@ check(cs['kind'] == 'countersink' and abs(cs['cs_diameter'] - 11.6) < 1e-9, 'cou
 cb = data.cut('buttonhead', data.hole('buttonhead', 'M3'), 0.2)
 check(cb['kind'] == 'counterbore' and abs(cb['cb_depth'] - 1.85) < 1e-9, 'button head pocket k + play')
 check(data.cut('ruthex', data.hole('ruthex', 'M3 (RX-M3x5.7)'))['kind'] == 'hole', 'inserts stay plain holes')
+check(abs(data.cut('ruthex', data.hole('ruthex', 'M3 (RX-M3x5.7)'), 0.2)['diameter'] - 4.2) < 1e-9,
+      'Ruthex M3 with 0.2 print tolerance: 4.2 mm')
+check(data.cut('jlc3dp', data.hole('jlc3dp', 'M4 M4*5*4'), 0.2)['diameter'] == 4.6, 'JLC3DP gets no tolerance')
+check(data.hole('ruthex', 'M3 (RX-M3x5.7)')['diameter'] == 4.0, 'the table itself stays untouched')
 
 print('== templates and last choice')
 folder = tempfile.mkdtemp()

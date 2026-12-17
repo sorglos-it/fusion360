@@ -4,7 +4,7 @@
 
 | Fichier | Rôle |
 | --- | --- |
-| `Inserts.py` | boîte de dialogue, aperçu, création des trous |
+| `Inserts.py` | boîte de dialogue, création des trous |
 | `inserts_data.py` | tableaux de trous, modèles, dernier choix – sans import de Fusion, testable hors ligne |
 | `inserts_core.py` | mécanique commune du modèle de base : langues, gestionnaires, bouton de la barre d'outils |
 

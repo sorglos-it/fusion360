@@ -6,7 +6,7 @@ All values are in mm. *Depth* is the full depth of the hole; the bottom is flat.
 
 Source: size table (picture "GRÖSSE") on every Ruthex insert product page, for example
 <https://www.ruthex.de/products/ruthex-gewindeeinsatz-m3-100-stuck-rx-m3x5-7-messing-gewindebuchsen>, read on
-2026-12-07. Hole = Ø d3, depth = "L + 1 mm min", wall = "min. w". The inch (UNC) rows are included; JLC3DP offers no inch inserts.
+2026-12-07. Hole = Ø d3, depth = "L + 1 mm min", wall = "min. w". The inch (UNC) rows are included; JLC3DP offers no inch inserts. The dialog adds *Play* (default 0.2 mm) once to the hole diameter as print tolerance; 0 gives the table value.
 
 | Size | Hole Ø | Depth | Min. wall |
 | --- | --- | --- | --- |
@@ -59,15 +59,41 @@ Nominal maximum sizes; the dialog adds the play. Sources are named in `inserts_d
 standard, otherwise standard tables on fasten.it and a clearance hole chart (secondary sources – the standards
 themselves are paid).
 
-| Size | Clearance ISO 273 | Hex nut s × m | Square nut s × m | Countersunk dk | Socket head dk × k | Button head dk × k |
-| --- | --- | --- | --- | --- | --- | --- |
-| M2 | 2.4 | 4 × 1.6 | 4 × 1.2 | – | 3.8 × 2 | – |
-| M2.5 | 2.9 | 5 × 2.0 | 5 × 1.6 | – | 4.5 × 2.5 | – |
-| M3 | 3.4 | 5.5 × 2.4 | 5.5 × 1.8 | 6.72 | 5.5 × 3 | 5.7 × 1.65 |
-| M4 | 4.5 | 7 × 3.2 | 7 × 2.2 | 8.96 | 7 × 4 | 7.6 × 2.2 |
-| M5 | 5.5 | 8 × 4.7 | 8 × 2.7 | 11.20 | 8.5 × 5 | 9.5 × 2.75 |
-| M6 | 6.6 | 10 × 5.2 | 10 × 3.2 | 13.44 | 10 × 6 | 10.5 × 3.3 |
-| M8 | 9.0 | 13 × 6.8 | 13 × 4.0 | 17.92 | 13 × 8 | 14 × 4.4 |
+| Size | Clearance ISO 273 | Hex nut s × m | Lock nut s × h | Square nut s × m | Countersunk dk | Socket head dk × k | Button head dk × k |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| M2 | 2.4 | 4 × 1.6 | – | 4 × 1.2 | – | 3.8 × 2 | – |
+| M2.5 | 2.9 | 5 × 2.0 | – | 5 × 1.6 | – | 4.5 × 2.5 | – |
+| M3 | 3.4 | 5.5 × 2.4 | 5.5 × 4 | 5.5 × 1.8 | 6.72 | 5.5 × 3 | 5.7 × 1.65 |
+| M4 | 4.5 | 7 × 3.2 | 7 × 5 | 7 × 2.2 | 8.96 | 7 × 4 | 7.6 × 2.2 |
+| M5 | 5.5 | 8 × 4.7 | 8 × 5 | 8 × 2.7 | 11.20 | 8.5 × 5 | 9.5 × 2.75 |
+| M6 | 6.6 | 10 × 5.2 | 10 × 6 | 10 × 3.2 | 13.44 | 10 × 6 | 10.5 × 3.3 |
+| M8 | 9.0 | 13 × 6.8 | 13 × 8 | 13 × 4.0 | 17.92 | 13 × 8 | 14 × 4.4 |
+
+## Plain holes
+
+Clearance hole: metric ISO 273 medium; inch normal fit from the clearance hole chart of Albany County Fasteners (secondary source), read in inch and converted. The play defaults to 0 here.
+
+| Size | Inch | mm |
+| --- | --- | --- |
+| M2 | – | 2.4 |
+| M2.5 | – | 2.9 |
+| M3 | – | 3.4 |
+| M4 | – | 4.5 |
+| M5 | – | 5.5 |
+| M6 | – | 6.6 |
+| M8 | – | 9.0 |
+| M10 | – | 11.0 |
+| M12 | – | 13.5 |
+| #2 | 0.0960 | 2.44 |
+| #4 | 0.1285 | 3.26 |
+| #6 | 0.1495 | 3.8 |
+| #8 | 0.1800 | 4.57 |
+| #10 | 0.2055 | 5.22 |
+| 1/4" | 0.2656 | 6.75 |
+| 5/16" | 0.3438 | 8.73 |
+| 3/8" | 0.4062 | 10.32 |
+| 7/16" | 0.4688 | 11.91 |
+| 1/2" | 0.5312 | 13.49 |
 
 ## Files the add-in writes
 

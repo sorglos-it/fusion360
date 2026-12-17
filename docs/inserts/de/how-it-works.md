@@ -4,7 +4,7 @@
 
 | Datei | Aufgabe |
 | --- | --- |
-| `Inserts.py` | Dialog, Vorschau, Erzeugen der Bohrungen |
+| `Inserts.py` | Dialog, Erzeugen der Bohrungen |
 | `inserts_data.py` | Bohrungstabellen, Vorlagen, letzte Auswahl – ohne Fusion-Import, offline testbar |
 | `inserts_core.py` | gemeinsame Technik aus der Vorlage: Sprachen, Handler, Symbolleisten-Schaltfläche |
 

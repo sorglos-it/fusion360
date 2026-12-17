@@ -37,7 +37,10 @@ Trous pour inserts filetés, écrous et têtes de vis à chaque point cliqué.</
 {0}</string>
   <string key="msg.stop_failed">Échec de l'arrêt :
 {0}</string>
+  <string key="maker.bore">Trou de passage</string>
+  <string key="in.through">Traversant</string>
   <string key="maker.hexnut">Écrou hexagonal ISO 4032</string>
+  <string key="maker.locknut">Écrou autofreiné DIN 985</string>
   <string key="maker.squarenut">Écrou carré DIN 562</string>
   <string key="maker.countersunk">Vis à tête fraisée ISO 10642</string>
   <string key="maker.socket">Vis à tête cylindrique ISO 4762</string>

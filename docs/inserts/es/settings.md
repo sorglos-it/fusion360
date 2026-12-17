@@ -6,7 +6,7 @@ Todos los valores están en mm. La *Profundidad* es la total del agujero; el fon
 
 Fuente: tabla de tamaños (imagen "GRÖSSE") en cada página de producto de los insertos Ruthex, por ejemplo
 <https://www.ruthex.de/products/ruthex-gewindeeinsatz-m3-100-stuck-rx-m3x5-7-messing-gewindebuchsen>, leída el
-2026-12-07. Agujero = Ø d3, profundidad = "L + 1 mm min", pared = "min. w". Las filas en pulgadas (UNC) están incluidas; JLC3DP no ofrece insertos en pulgadas.
+2026-12-07. Agujero = Ø d3, profundidad = "L + 1 mm min", pared = "min. w". Las filas en pulgadas (UNC) están incluidas; JLC3DP no ofrece insertos en pulgadas. El diálogo suma la *Holgura* (por defecto 0.2 mm) una vez al diámetro del agujero como tolerancia de impresión; 0 da el valor de la tabla.
 
 | Tamaño | Agujero Ø | Profundidad | Pared mín. |
 | --- | --- | --- | --- |
@@ -59,15 +59,41 @@ Medidas nominales máximas; el diálogo suma la holgura. Las fuentes figuran en 
 ISO 4032, por lo demás tablas de normas en fasten.it y una tabla de taladros de paso (fuentes secundarias – las normas
 son de pago).
 
-| Tamaño | Paso ISO 273 | Tuerca hexagonal s × m | Tuerca cuadrada s × m | Cabeza avellanada dk | Cabeza cilíndrica dk × k | Cabeza abombada dk × k |
-| --- | --- | --- | --- | --- | --- | --- |
-| M2 | 2.4 | 4 × 1.6 | 4 × 1.2 | – | 3.8 × 2 | – |
-| M2.5 | 2.9 | 5 × 2.0 | 5 × 1.6 | – | 4.5 × 2.5 | – |
-| M3 | 3.4 | 5.5 × 2.4 | 5.5 × 1.8 | 6.72 | 5.5 × 3 | 5.7 × 1.65 |
-| M4 | 4.5 | 7 × 3.2 | 7 × 2.2 | 8.96 | 7 × 4 | 7.6 × 2.2 |
-| M5 | 5.5 | 8 × 4.7 | 8 × 2.7 | 11.20 | 8.5 × 5 | 9.5 × 2.75 |
-| M6 | 6.6 | 10 × 5.2 | 10 × 3.2 | 13.44 | 10 × 6 | 10.5 × 3.3 |
-| M8 | 9.0 | 13 × 6.8 | 13 × 4.0 | 17.92 | 13 × 8 | 14 × 4.4 |
+| Tamaño | Paso ISO 273 | Tuerca hexagonal s × m | Tuerca autoblocante s × h | Tuerca cuadrada s × m | Cabeza avellanada dk | Cabeza cilíndrica dk × k | Cabeza abombada dk × k |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| M2 | 2.4 | 4 × 1.6 | – | 4 × 1.2 | – | 3.8 × 2 | – |
+| M2.5 | 2.9 | 5 × 2.0 | – | 5 × 1.6 | – | 4.5 × 2.5 | – |
+| M3 | 3.4 | 5.5 × 2.4 | 5.5 × 4 | 5.5 × 1.8 | 6.72 | 5.5 × 3 | 5.7 × 1.65 |
+| M4 | 4.5 | 7 × 3.2 | 7 × 5 | 7 × 2.2 | 8.96 | 7 × 4 | 7.6 × 2.2 |
+| M5 | 5.5 | 8 × 4.7 | 8 × 5 | 8 × 2.7 | 11.20 | 8.5 × 5 | 9.5 × 2.75 |
+| M6 | 6.6 | 10 × 5.2 | 10 × 6 | 10 × 3.2 | 13.44 | 10 × 6 | 10.5 × 3.3 |
+| M8 | 9.0 | 13 × 6.8 | 13 × 8 | 13 × 4.0 | 17.92 | 13 × 8 | 14 × 4.4 |
+
+## Agujeros simples
+
+Agujero pasante: métrico ISO 273 medio; pulgadas ajuste normal de la tabla de Albany County Fasteners (fuente secundaria), leído en pulgadas y convertido. Aquí la holgura por defecto es 0.
+
+| Tamaño | Pulgadas | mm |
+| --- | --- | --- |
+| M2 | – | 2.4 |
+| M2.5 | – | 2.9 |
+| M3 | – | 3.4 |
+| M4 | – | 4.5 |
+| M5 | – | 5.5 |
+| M6 | – | 6.6 |
+| M8 | – | 9.0 |
+| M10 | – | 11.0 |
+| M12 | – | 13.5 |
+| #2 | 0.0960 | 2.44 |
+| #4 | 0.1285 | 3.26 |
+| #6 | 0.1495 | 3.8 |
+| #8 | 0.1800 | 4.57 |
+| #10 | 0.2055 | 5.22 |
+| 1/4" | 0.2656 | 6.75 |
+| 5/16" | 0.3438 | 8.73 |
+| 3/8" | 0.4062 | 10.32 |
+| 7/16" | 0.4688 | 11.91 |
+| 1/2" | 0.5312 | 13.49 |
 
 ## Archivos que escribe el complemento
 

@@ -37,7 +37,10 @@ Holes for threaded inserts, nuts and screw heads at every clicked point.</string
 {0}</string>
   <string key="msg.stop_failed">Stop failed:
 {0}</string>
+  <string key="maker.bore">Clearance hole</string>
+  <string key="in.through">Through all</string>
   <string key="maker.hexnut">Hex nut ISO 4032</string>
+  <string key="maker.locknut">Lock nut DIN 985</string>
   <string key="maker.squarenut">Square nut DIN 562</string>
   <string key="maker.countersunk">Countersunk screw ISO 10642</string>
   <string key="maker.socket">Socket head screw ISO 4762</string>

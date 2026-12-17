@@ -4,7 +4,7 @@
 
 | File | Compito |
 | --- | --- |
-| `Inserts.py` | finestra, anteprima, creazione dei fori |
+| `Inserts.py` | finestra, creazione dei fori |
 | `inserts_data.py` | tabelle dei fori, modelli, ultima scelta – senza import di Fusion, testabile offline |
 | `inserts_core.py` | meccanismo comune del modello di base: lingue, gestori, pulsante nella barra |
 

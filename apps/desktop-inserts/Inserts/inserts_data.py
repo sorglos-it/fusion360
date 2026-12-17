@@ -15,11 +15,14 @@ import os
 import json
 import math
 
-MAKERS = ('ruthex', 'jlc3dp', 'custom', 'hexnut', 'squarenut', 'countersunk', 'socket', 'buttonhead')
+MAKERS = ('ruthex', 'jlc3dp', 'custom', 'bore', 'hexnut', 'locknut', 'squarenut', 'countersunk', 'socket', 'buttonhead')
 
 # Clearance the add-in adds to nut and head pockets by default, so printed
 # parts fit. Not from a standard - a starting value the user changes in the dialog.
 DEFAULT_PLAY = 0.2
+
+# Inserts whose hole gets the print tolerance on its diameter.
+PLAY_INSERTS = ('ruthex',)
 
 def _h(diameter, depth, wall, cb_diameter=None, cb_depth=None):
     return dict(diameter=diameter, depth=depth, wall=wall,
@@ -89,6 +92,22 @@ JLC3DP = {
 # Screw clearance hole, ISO 273 medium series.
 BORE = {'M2': 2.4, 'M2.5': 2.9, 'M3': 3.4, 'M4': 4.5, 'M5': 5.5, 'M6': 6.6, 'M8': 9.0}
 
+# Inch screws, normal fit, from the "Clearance Hole Chart" of Albany County Fasteners
+# (secondary source), https://www.albanycountyfasteners.com/media/6b/b8/g0/1764944339/clearance-hole-chart.pdf
+# Read in inch, converted here. M10/M12 come from the same chart (ISO 273 normal fit).
+UNC_BORE = [(size, round(inch * 25.4, 2)) for size, inch in (
+    ('#2', 0.0960), ('#4', 0.1285), ('#6', 0.1495), ('#8', 0.1800), ('#10', 0.2055),
+    ('1/4"', 0.2656), ('5/16"', 0.3438), ('3/8"', 0.4062), ('7/16"', 0.4688), ('1/2"', 0.5312))]
+
+# Plain clearance holes: ISO 273 medium, then the inch ones. Default play 0 - the
+# clearance already is the fit.
+BOREHOLE = dict([(size, dict(kind='bore', d=d)) for size, d in list(BORE.items()) + [('M10', 11.0), ('M12', 13.5)]]
+                + [(size, dict(kind='bore', d=d)) for size, d in UNC_BORE])
+
+
+def default_play(maker):
+    return 0.0 if maker == 'bore' else DEFAULT_PLAY
+
 
 def _nut(size, s, m):
     return dict(kind='nut', s=s, m=m, bore=BORE[size])
@@ -102,6 +121,11 @@ def _head(size, dk, k=None):
 HEXNUT = {size: _nut(size, s, m) for size, s, m in (
     ('M2', 4.0, 1.6), ('M2.5', 5.0, 2.0), ('M3', 5.5, 2.4), ('M4', 7.0, 3.2),
     ('M5', 8.0, 4.7), ('M6', 10.0, 5.2), ('M8', 13.0, 6.8))}
+
+# Lock nut with nylon ring DIN 985 (withdrawn 1987, still the usual name): s, total
+# height h max. https://www.fasten.it/norms/norm/din_985 - DIN 985 has no M2 or M2.5.
+LOCKNUT = {size: _nut(size, s, m) for size, s, m in (
+    ('M3', 5.5, 4.0), ('M4', 7.0, 5.0), ('M5', 8.0, 5.0), ('M6', 10.0, 6.0), ('M8', 13.0, 8.0))}
 
 # Square nut, thin, DIN 562: s, m max.
 SQUARENUT = {size: _nut(size, s, m) for size, s, m in (
@@ -121,12 +145,14 @@ SOCKET = {size: _head(size, dk, k) for size, dk, k in (
 BUTTONHEAD = {size: _head(size, dk, k) for size, dk, k in (
     ('M3', 5.7, 1.65), ('M4', 7.6, 2.2), ('M5', 9.5, 2.75), ('M6', 10.5, 3.3), ('M8', 14.0, 4.4))}
 
-NORMS = ('hexnut', 'squarenut', 'countersunk', 'socket', 'buttonhead')
+NORMS = ('bore', 'hexnut', 'locknut', 'squarenut', 'countersunk', 'socket', 'buttonhead')
 
 CATALOG = {
     'ruthex': RUTHEX,
     'jlc3dp': JLC3DP,
+    'bore': BOREHOLE,
     'hexnut': HEXNUT,
+    'locknut': LOCKNUT,
     'squarenut': SQUARENUT,
     'countersunk': COUNTERSUNK,
     'socket': SOCKET,
@@ -170,9 +196,15 @@ def cut(maker, entry, play=DEFAULT_PLAY, rotation_deg=0.0):
     """
     kind = entry.get('kind', 'hole')
     if kind == 'hole':
-        return dict(entry, kind='hole')
+        out = dict(entry, kind='hole')
+        if maker in PLAY_INSERTS:
+            # Once on the diameter, not per side: the insert holds by its press fit.
+            out['diameter'] = entry['diameter'] + play
+        return out
+    if kind == 'bore':
+        return dict(kind='bore', diameter=entry['d'] + play)
     if kind == 'nut':
-        sides = 6 if maker == 'hexnut' else 4
+        sides = 4 if maker == 'squarenut' else 6
         return dict(kind='nut', corners=polygon(sides, entry['s'] + 2 * play, rotation_deg),
                     depth=entry['m'] + play, bore=entry['bore'])
     if kind == 'countersink':

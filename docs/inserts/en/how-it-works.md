@@ -4,7 +4,7 @@
 
 | File | Job |
 | --- | --- |
-| `Inserts.py` | dialog, preview, hole creation |
+| `Inserts.py` | dialog, hole creation |
 | `inserts_data.py` | hole tables, templates, last choice – no Fusion import, testable offline |
 | `inserts_core.py` | shared machinery from the template: languages, handlers, toolbar button |
 

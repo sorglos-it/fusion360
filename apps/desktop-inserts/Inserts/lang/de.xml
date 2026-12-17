@@ -37,7 +37,10 @@ Bohrungen für Gewindeeinsätze, Muttern und Schraubenköpfe an jedem angeklickt
 {0}</string>
   <string key="msg.stop_failed">Stopp fehlgeschlagen:
 {0}</string>
+  <string key="maker.bore">Bohrung</string>
+  <string key="in.through">Durch alles</string>
   <string key="maker.hexnut">Sechskantmutter ISO 4032</string>
+  <string key="maker.locknut">Sicherungsmutter DIN 985</string>
   <string key="maker.squarenut">Vierkantmutter DIN 562</string>
   <string key="maker.countersunk">Senkkopfschraube ISO 10642</string>
   <string key="maker.socket">Zylinderkopfschraube ISO 4762</string>

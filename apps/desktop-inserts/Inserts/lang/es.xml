@@ -37,7 +37,10 @@ Agujeros para insertos roscados, tuercas y cabezas de tornillo en cada punto pul
 {0}</string>
   <string key="msg.stop_failed">Error al detener:
 {0}</string>
+  <string key="maker.bore">Agujero pasante</string>
+  <string key="in.through">Pasante</string>
   <string key="maker.hexnut">Tuerca hexagonal ISO 4032</string>
+  <string key="maker.locknut">Tuerca autoblocante DIN 985</string>
   <string key="maker.squarenut">Tuerca cuadrada DIN 562</string>
   <string key="maker.countersunk">Tornillo avellanado ISO 10642</string>
   <string key="maker.socket">Tornillo de cabeza cilíndrica ISO 4762</string>
